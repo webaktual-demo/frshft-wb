@@ -1,0 +1,28 @@
+{
+  "treneri": [
+    {
+      "foto": "/images/gallery/img_1942.jpeg",
+      "meno": "Marek Kohút",
+      "rola": "Osobný tréner",
+      "telefon": "+421 910 448 612",
+      "instagram": "@marek_kohut_",
+      "popis": "Chceš nabrať svaly, schudnúť alebo zlepšiť kondíciu? Pripravím ti tréningový plán podľa tvojho cieľa a aktuálnej formy. Pri tréningu dohliadnem na techniku, nastavím primeranú záťaž a pomôžem ti napredovať."
+    },
+    {
+      "meno": "Natália Buchová",
+      "rola": "Osobná tréner",
+      "foto": "/images/gallery/img_1945.jpeg",
+      "popis": "Ponúkam osobné tréningy podľa tvojich cieľov a kondície. Pre deti pripravujem tréningy plné hier a pohybu. Pre ženy vediem kruhové tréningy na posilnenie celého tela a zlepšenie výdrže.",
+      "telefon": "+421 948 982 864",
+      "instagram": "#_nathalyi_ _"
+    },
+    {
+      "foto": "/images/gallery/jakubuprav.jpg",
+      "meno": "Jakub Perniš",
+      "rola": "Osobný tréner",
+      "popis": "Som Jakub, osobný tréner vo Fresh Fit a cvičeniu sa venujem už viac ako 10 rokov. Mám dlhoročné skúsenosti s vedením klientov a pomohol som mnohým dosiahnuť lepšiu postavu, kondíciu aj sebavedomie. Každý tréning prispôsobujem individuálne podľa Tvojich cieľov, možností a životného štýlu. Môžeš sa spoľahnúť na profesionálny prístup, motiváciu a podporu počas celej spolupráce. Ak chceš viditeľné výsledky a trénera, ktorý ide príkladom, som tá správna voľba!",
+      "telefon": "0914424434",
+      "instagram": "jakub.pernis"
+    }
+  ]
+}
