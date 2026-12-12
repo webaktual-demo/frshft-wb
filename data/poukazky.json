@@ -1,7 +1,28 @@
 {
   "items": [
-    { "value": "36", "benefit": "Mesačná permanentka", "for": "Študent · ZŤP · senior", "best": false },
-    { "value": "38", "benefit": "10-vstupová permanentka", "for": "Študent · ZŤP · senior", "best": false },
-    { "value": "41", "benefit": "Mesačná permanentka", "for": "Klasická · neobmedzený vstup", "best": true }
+    {
+      "value": "39",
+      "benefit": "Mesačná permanentka",
+      "for": "Študent · ZŤP · senior",
+      "best": false
+    },
+    {
+      "value": "40",
+      "benefit": "10-vstupová permanentka",
+      "for": "Študent · ZŤP · senior",
+      "best": false
+    },
+    {
+      "value": "44",
+      "benefit": "Mesačná permanentka",
+      "for": "Klasická · neobmedzený vstup platnosť 30 dní",
+      "best": true
+    },
+    {
+      "best": false,
+      "value": "45",
+      "benefit": "10-vstupová permanentka platnosť 60 dní",
+      "for": "neobmedzený vstup"
+    }
   ]
 }
