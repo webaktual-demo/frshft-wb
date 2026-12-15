@@ -64,7 +64,7 @@
           const direction = target.classList.contains('reveal-left') ? 'translateX(-14px)' :
             target.classList.contains('reveal-right') ? 'translateX(14px)' : 'translateY(16px)';
           const index = Number(target.style.getPropertyValue('--i')) || 0;
-          target.animate([{opacity:.58,transform:direction},{opacity:1,transform:'none'}], {
+          target.animate([{transform:direction},{transform:'none'}], {
             duration:530, delay:Math.min(index,3)*55, easing:'cubic-bezier(.22,.61,.36,1)',
           });
         });

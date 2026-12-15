@@ -8,7 +8,13 @@
       "title": "Hip Thrust",
       "text": "Jediný stroj daného typu v Prievidzi.",
       "category": "specialne",
-      "visible": true
+      "visible": true,
+      "photo": {
+        "src": "/images/priestory/3.webp",
+        "alt": "Pohľad na silovú časť fitness centra Fresh Fit",
+        "caption": "Silová zóna Fresh Fit",
+        "crop": "center"
+      }
     },
     {
       "id": "jednorucky",
@@ -27,7 +33,13 @@
       "title": "Orloj",
       "text": "Univerzálny stroj na hrudník a ramená.",
       "category": "specialne",
-      "visible": true
+      "visible": true,
+      "photo": {
+        "src": "/images/priestory/10.webp",
+        "alt": "Stroje a lavičky v priestoroch Fresh Fit",
+        "caption": "Priestory Fresh Fit",
+        "crop": "center"
+      }
     }
   ]
 }

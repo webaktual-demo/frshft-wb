@@ -1,4 +1,5 @@
 import {cp, mkdir, readdir, readFile, writeFile, rm, stat} from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import sharp from 'sharp';
 import YAML from 'yaml';
@@ -10,12 +11,21 @@ const deploymentBranch=process.env.CF_PAGES_BRANCH || (process.env.CF_PAGES ? ''
 const content=await loadContent({branch:deploymentBranch});
 const pageFiles=['index.html','galeria.html','ochrana-udajov.html','404.html'];
 const templates=Object.fromEntries(await Promise.all(pageFiles.map(async file=>[file,await readFile(file,'utf8')])));
-const pages=renderPages(templates,content);
+const publicAssets=['styles.css','styles-sections.css','vendor/privacy-cleanup.js','vendor/site-interactions.js','vendor/site-motion.js'];
+const versionedAssets=await Promise.all(publicAssets.map(async file=>{
+ const bytes=await readFile(file);
+ const hash=createHash('sha256').update(bytes).digest('hex').slice(0,16);
+ const extension=path.extname(file);
+ return {file,bytes,versioned:`${file.slice(0,-extension.length)}.${hash}${extension}`};
+}));
+const assetUrls=new Map(versionedAssets.map(({file,versioned})=>[file,'/'+versioned]));
+const pages=renderPages(templates,content,assetUrls);
 await rm(out,{recursive:true,force:true}); await mkdir(out);
 for(const entry of await readdir('.',{withFileTypes:true})) {
  if(entry.isDirectory() && ['admin','data','fonts','images','vendor'].includes(entry.name) || entry.isFile() && !pageFiles.includes(entry.name) && /\.(html|css|png|jpg|webp|ico|txt|xml|webmanifest)$/.test(entry.name)) await cp(entry.name,path.join(out,entry.name),{recursive:true});
 }
 for(const [file,html] of Object.entries(pages)) await writeFile(path.join(out,file),html);
+for(const {versioned,bytes} of versionedAssets) await writeFile(path.join(out,versioned),bytes);
 const targets={main:'https://freshfit.sk',staging:'https://staging.freshfit-sk.pages.dev'};
 const cmsEnabled=Object.hasOwn(targets,deploymentBranch);
 if(cmsEnabled){

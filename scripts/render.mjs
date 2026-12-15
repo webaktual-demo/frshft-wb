@@ -326,7 +326,7 @@ function shared(doc,data,home,homeIds) {
   setContact(doc,data);
 }
 
-export function renderPages(templates,data) {
+export function renderPages(templates,data,assetUrls=new Map()) {
   const docs=Object.fromEntries(Object.entries(templates).map(([file,source])=>[file,parse(source)]));
   const home=docs['index.html'];
   renderHome(home,data);
@@ -337,6 +337,18 @@ export function renderPages(templates,data) {
       for(const node of byTag(home,'a').filter(anchor=>attr(anchor,'href')===cta.target)) remove(node);
     }
   }
-  for(const [file,doc] of Object.entries(docs)) shared(doc,data,file==='index.html',homeIds);
+  for(const [file,doc] of Object.entries(docs)){
+    shared(doc,data,file==='index.html',homeIds);
+    const styles=byTag(doc,'link').filter(node=>attr(node,'rel')==='stylesheet');
+    if(attr(byTag(doc,'body')[0],'data-rendered')!==undefined&&styles.length){
+      insertBefore(styles[0],'<style>body[data-rendered] :is(.reveal,.reveal-left,.reveal-right){opacity:1;transform:none}</style>');
+    }
+    for(const [nodes,attribute] of [[styles,'href'],[byTag(doc,'script'),'src']]){
+      for(const node of nodes){
+        const url=assetUrls.get(attr(node,attribute)?.replace(/^\//,''));
+        if(url) setAttr(node,attribute,url);
+      }
+    }
+  }
   return Object.fromEntries(Object.entries(docs).map(([name,doc])=>[name,serialize(doc)]));
 }
