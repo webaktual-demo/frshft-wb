@@ -331,9 +331,9 @@ img { max-width: 100%; display: block; }
 .hero-bg {
   position: absolute;
   inset: 0;
-  background-image: url('images/priestory/5.webp');
+  background-image: var(--hero-photo, url('images/priestory/5.webp'));
+  background-position: var(--hero-crop, center center);
   background-size: cover;
-  background-position: center center;
   background-repeat: no-repeat;
   z-index: 0;
   opacity: 1 !important;
@@ -343,7 +343,10 @@ img { max-width: 100%; display: block; }
   will-change: auto !important;
 }
 @media (max-width: 900px) {
-  .hero-bg { background-image: url('images/priestory/5-m.webp'); }
+  .hero-bg {
+    background-image: var(--hero-mobile-photo, url('images/priestory/5-m.webp'));
+    background-position: var(--hero-mobile-crop, center center);
+  }
 }
 /* Dark overlay — gradient pre lepšiu čitateľnosť textu */
 .hero::before {
@@ -531,86 +534,6 @@ section { padding: 110px 0; position: relative; }
 .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
 .back-to-top:hover { background: var(--accent-dark); transform: translateY(-4px); }
 
-/* ============ COOKIE BANNER ============ */
-.cookie-banner {
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
-  width: 100%;
-  box-sizing: border-box;
-  overflow: hidden;
-  z-index: 999;
-  background: #fff;
-  border-top: 1px solid var(--border);
-  box-shadow: 0 -8px 40px rgba(0,0,0,0.1);
-  padding: 20px 0;
-}
-.cookie-banner-inner {
-  max-width: 1260px; margin: 0 auto; padding: 0 36px;
-  display: flex; align-items: center; gap: 32px; flex-wrap: wrap;
-}
-.cookie-banner-text { flex: 1; min-width: 0; }
-.cookie-banner-text strong { font-size: 15px; color: var(--text); display: block; margin-bottom: 4px; }
-.cookie-banner-text p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.5; }
-.cookie-banner-text a { color: var(--accent); }
-.cookie-banner-btns { display: flex; gap: 10px; flex-shrink: 0; flex-wrap: wrap; }
-.cookie-btn-decline { background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius-pill); }
-.cookie-btn-decline:hover { background: var(--surface-2); }
-.cookie-btn-custom { background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-pill); }
-.cookie-btn-custom:hover { background: var(--surface-2); }
-
-/* Cookie Modal */
-.cookie-modal {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.6);
-  z-index: 1000; display: flex;
-  align-items: center; justify-content: center; padding: 24px;
-}
-.cookie-modal-box {
-  background: #fff; border-radius: 20px;
-  width: 100%; max-width: 520px;
-  box-shadow: 0 24px 80px rgba(0,0,0,0.25);
-}
-.cookie-modal-header {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 24px 28px 20px; border-bottom: 1px solid var(--border);
-}
-.cookie-modal-header h3 { font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 700; margin: 0; }
-.cookie-modal-close {
-  width: 32px; height: 32px; border: none; background: var(--surface-2);
-  border-radius: 50%; cursor: pointer; font-size: 14px; color: var(--muted);
-  display: grid; place-items: center; transition: background 0.2s;
-}
-.cookie-modal-close:hover { background: var(--border); }
-.cookie-modal-body { padding: 8px 0; }
-.cookie-row {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 20px; padding: 18px 28px; border-bottom: 1px solid var(--border);
-}
-.cookie-row:last-child { border-bottom: none; }
-.cookie-row-title { font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 3px; }
-.cookie-row-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
-.cookie-toggle-on {
-  background: var(--accent); color: #fff; font-size: 11px; font-weight: 700;
-  padding: 5px 12px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; opacity: 0.6;
-}
-.cookie-toggle-wrap { flex-shrink: 0; cursor: pointer; }
-.cookie-toggle-wrap input { display: none; }
-.cookie-switch {
-  display: block; width: 44px; height: 24px; background: var(--border);
-  border-radius: 999px; position: relative; transition: background 0.2s;
-}
-.cookie-switch::after {
-  content: ''; position: absolute; top: 3px; left: 3px;
-  width: 18px; height: 18px; border-radius: 50%; background: #fff;
-  transition: transform 0.2s; box-shadow: 0 1px 4px rgba(0,0,0,0.2);
-}
-.cookie-toggle-wrap input:checked + .cookie-switch { background: var(--accent); }
-.cookie-toggle-wrap input:checked + .cookie-switch::after { transform: translateX(20px); }
-.cookie-modal-footer {
-  display: flex; gap: 10px; padding: 20px 28px 24px;
-  border-top: 1px solid var(--border); justify-content: flex-end;
-}
-
 /* ============ 404 PAGE ============ */
 .error-section {
   min-height: 100vh; padding: 140px 0 80px;
@@ -698,26 +621,6 @@ section { padding: 110px 0; position: relative; }
   /* Hero: priestor pod navbarom, ale tesnejšie nech sa štatistiky zmestia */
   .hero { padding-top: 84px; }
   .hero-stats { grid-template-columns: repeat(2, 1fr); gap: clamp(16px, 3vh, 24px); max-width: 100%; }
-  /* Cookie banner — mobile: bez horizontálneho pretečenia */
-  .cookie-banner { padding: 16px; }
-  .cookie-banner-inner {
-    padding: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 14px;
-  }
-  .cookie-banner-text { min-width: 0; }
-  .cookie-banner-btns {
-    width: 100%;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .cookie-banner-btns .btn {
-    flex: 1 1 auto;
-    text-align: center;
-    justify-content: center;
-    min-width: 0;
-  }
 }
 @media (max-width: 480px) {
   .container { padding: 0 18px; }

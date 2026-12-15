@@ -1,0 +1,24 @@
+{
+  "headline": "Vaše telo bude",
+  "subtitle": "Moderné fitnescentrum v Prievidzi. Viac ako 100 stanovíšť na cvičenie.",
+  "words": ["silnejšie", "zdravšie", "pružnejšie", "vo forme"],
+  "firstWord": "pružnejšie",
+  "photo": {
+    "src": "/images/priestory/5.webp",
+    "alt": "Priestory Fresh Fit",
+    "crop": "center"
+  },
+  "mobilePhoto": {
+    "src": "/images/priestory/5-m.webp",
+    "alt": "Priestory Fresh Fit",
+    "crop": "center"
+  },
+  "primary": {
+    "label": "Začať cvičiť dnes",
+    "target": "#pricing"
+  },
+  "secondary": {
+    "label": "Ako sa k nám dostať",
+    "target": "#contact"
+  }
+}

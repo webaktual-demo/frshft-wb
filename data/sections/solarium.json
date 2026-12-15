@@ -1,0 +1,15 @@
+{
+  "title": "Solárium",
+  "lead": "Solárium nájdete priamo vo Fresh Fit. Na dostupnosť sa opýtajte na recepcii.",
+  "visible": true,
+  "photo": {
+    "src": "/images/solarium/sol-green.webp",
+    "alt": "Zapnuté solárium v priestoroch Fresh Fit",
+    "crop": "center"
+  },
+  "priceId": "solarium",
+  "cta": {
+    "label": "Opýtajte sa nás",
+    "target": "#contact"
+  }
+}

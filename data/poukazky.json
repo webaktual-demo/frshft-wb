@@ -4,25 +4,29 @@
       "value": "39",
       "benefit": "Mesačná permanentka",
       "for": "Študent · ZŤP · senior",
-      "best": false
+      "best": false,
+      "priceId": "permanentka-mesacna-student"
     },
     {
       "value": "40",
       "benefit": "10-vstupová permanentka",
       "for": "Študent · ZŤP · senior",
-      "best": false
+      "best": false,
+      "priceId": "permanentka-10-zlavnena"
     },
     {
       "value": "44",
       "benefit": "Mesačná permanentka",
       "for": "Klasická · neobmedzený vstup platnosť 30 dní",
-      "best": true
+      "best": true,
+      "priceId": "permanentka-mesacna"
     },
     {
       "best": false,
       "value": "45",
       "benefit": "10-vstupová permanentka platnosť 60 dní",
-      "for": "neobmedzený vstup"
+      "for": "neobmedzený vstup",
+      "priceId": "permanentka-10"
     }
   ]
 }

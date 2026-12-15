@@ -54,6 +54,13 @@
 #ff-legacy .ff-legacy-info { margin-top: 14px; font-size: 13px; line-height: 1.7; color: #9a9a9a; }
 #ff-legacy .ff-legacy-info a { color: #9a9a9a; }
 </style>
+<link rel="canonical" href="https://freshfit.sk/galeria" />
+<meta property="og:url" content="https://freshfit.sk/galeria" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Galéria — Fresh Fit Prievidza" />
+<meta property="og:description" content="Fotografie z nášho fitnescentra a akcií — Fresh Fit Prievidza." />
+<meta property="og:image" content="https://freshfit.sk/og-image.jpg" />
+<meta property="og:locale" content="sk_SK" />
 <title>Galéria — Fresh Fit Prievidza</title>
 <meta name="description" content="Fotografie z nášho fitnescentra a akcií — Fresh Fit Prievidza." />
 <link rel="preload" href="/fonts/inter-latin-567244.woff2" as="font" type="font/woff2" crossorigin>
@@ -83,27 +90,6 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 <link rel="manifest" href="site.webmanifest" />
 <meta name="theme-color" content="#0f0f0f" />
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied' });
-</script>
-<script>
-  /* GA sa načíta pri prvej interakcii (najneskôr 8 s po načítaní) — nebrzdí štart; volania gtag()
-     sa medzitým zbierajú v dataLayer, súhlas (consent) funguje rovnako */
-  (function(){
-    function load(){ if (window.__gaLoaded) return; window.__gaLoaded = 1;
-      var s = document.createElement('script'); s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-60BRLKL03H'; document.head.appendChild(s); }
-    function later(){ setTimeout(function(){ (window.requestIdleCallback || setTimeout)(load); }, 8000); }
-    if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
-    ['pointerdown', 'keydown', 'scroll'].forEach(function(e){ window.addEventListener(e, load, { once: true, passive: true }); });
-  })();
-</script>
-<script>
-  gtag('js', new Date());
-  gtag('config', 'G-60BRLKL03H');
-</script>
 <style>
 /* ── Subpage hero ── */
 .subpage-hero {
@@ -324,8 +310,9 @@
 .gallery-lb-prev:hover,
 .gallery-lb-next:hover { background: rgba(255,255,255,0.2); }
 </style>
+<script defer src="/vendor/privacy-cleanup.js"></script>
 </head>
-<body>
+<body data-rendered>
 <div id="ff-legacy" role="main">
   <img src="freshfit-logo-legacy.png" alt="Fresh Fit" width="90" height="90" loading="lazy">
   <h1>Fresh Fit</h1>
@@ -361,6 +348,7 @@
 </nav>
 
 <!-- ============ HERO ============ -->
+<main id="hlavny-obsah">
 <section class="subpage-hero">
   <div class="container">
     <div class="subpage-back">
@@ -375,7 +363,6 @@
 <section class="gallery-section" id="gallery">
   <div class="container">
     <div id="albums-container">
-      <p class="albums-loading">Načítavam albumy…</p>
     </div>
   </div>
 </section>
@@ -399,6 +386,7 @@
 </div>
 
 <!-- ============ FOOTER ============ -->
+</main>
 <footer class="footer">
   <div class="container footer-inner">
     <div class="footer-top">
@@ -433,321 +421,13 @@
       <div class="footer-credit">
         Web vytvoril <a href="https://webaktual.sk" target="_blank" rel="noopener">Webaktual</a>
         · <a href="ochrana-udajov.html">Ochrana osobných údajov</a>
-        · <button onclick="cookieCustomOpen()" class="footer-cookie-btn">Nastavenia cookies</button>
       </div>
     </div>
   </div>
 </footer>
 
 <!-- ============ SKRIPTY ============ -->
-<script>
-// ── Nav scroll + mobile toggle ────────────────────────────────
-const nav = document.getElementById("nav");
-window.addEventListener("scroll", () => {
-  nav.classList.toggle("scrolled", window.scrollY > 20);
-}, { passive: true });
-
-const toggle = document.getElementById("navToggle");
-const menu   = document.getElementById("navMenu");
-toggle.addEventListener("click", () => {
-  const isOpen = toggle.classList.toggle("open");
-  menu.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", String(isOpen));
-});
-menu.querySelectorAll("a").forEach(a => {
-  a.addEventListener("click", () => {
-    toggle.classList.remove("open");
-    menu.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-  });
-});
-</script>
-
-<script>
-// ── Albums + Lightbox ────────────────────────────────────────
-(function () {
-  var lb         = document.getElementById('galleryLightbox');
-  var lbImg      = document.getElementById('galleryLbImg');
-  var lbCaption  = document.getElementById('galleryLbCaption');
-  var lbCounter  = document.getElementById('galleryLbCounter');
-  var lbClose    = document.getElementById('galleryLbClose');
-  var lbPrev     = document.getElementById('galleryLbPrev');
-  var lbNext     = document.getElementById('galleryLbNext');
-  var curPhotos  = [];
-  var curIndex   = 0;
-
-  function formatDate(dateStr) {
-    try {
-      var d = new Date(dateStr);
-      return d.toLocaleDateString('sk-SK', { day: 'numeric', month: 'long', year: 'numeric' });
-    } catch(e) { return dateStr; }
-  }
-
-  function openLightbox(photos, index) {
-    if (!photos || !photos.length) return;
-    curPhotos = photos;
-    curIndex  = index || 0;
-    showPhoto();
-    lb.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    lbClose.focus();
-  }
-
-  function closeLightbox() {
-    lb.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  function showPhoto() {
-    var p = curPhotos[curIndex];
-    var lbOrig = (p && p.src) || p;
-    lbImg.onerror = function(){ if(this.dataset.done) return; this.dataset.done='1'; this.onerror=null; this.src=lbOrig; };
-    lbImg.removeAttribute && lbImg.removeAttribute('data-done');
-    lbImg.src = optImg(lbOrig, 1280);
-    lbImg.alt = p.caption || '';
-    lbCaption.textContent = p.caption || '';
-    lbCounter.textContent = (curIndex + 1) + ' / ' + curPhotos.length;
-  }
-
-  function prevPhoto() {
-    curIndex = (curIndex - 1 + curPhotos.length) % curPhotos.length;
-    showPhoto();
-  }
-
-  function nextPhoto() {
-    curIndex = (curIndex + 1) % curPhotos.length;
-    showPhoto();
-  }
-
-  lbClose.addEventListener('click', closeLightbox);
-  lbPrev.addEventListener('click', prevPhoto);
-  lbNext.addEventListener('click', nextPhoto);
-  lb.addEventListener('click', function(e) { if (e.target === lb) closeLightbox(); });
-  document.addEventListener('keydown', function(e) {
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape')     closeLightbox();
-    if (e.key === 'ArrowLeft')  prevPhoto();
-    if (e.key === 'ArrowRight') nextPhoto();
-  });
-
-  function escHtml(s) {
-    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  }
-  // Build-time image variants; original remains the fallback.
-  function optImg(path, w){
-    if(!path) return path;
-    if(/^https?:\/\//i.test(path)) return path;
-    var p = path.charAt(0)==='/' ? path : '/'+path; // normalizuj na cestu so '/'
-    return '/optimized/' + w + p + '.webp';
-  }
-  // onerror fallback na originál (ak optimalizovaná URL zlyhá)
-  var IMG_FB = ' onerror="if(this.dataset.done)return;this.dataset.done=1;this.onerror=null;this.src=this.dataset.fb;"';
-
-  function openAlbum(album) {
-    var photos = album && album.photos;
-    if (photos && photos.length) openLightbox(photos, 0);
-  }
-
-  function renderAlbums(albums) {
-    var container = document.getElementById('albums-container');
-    if(!container) return;
-
-    if(!albums || albums.length === 0) {
-      container.innerHTML =
-        '<p class="albums-empty">Zatiaľ žiadne albumy.</p>';
-      return;
-    }
-
-    var placeholder =
-      '<div style="width:100%;height:100%;background:' +
-      'linear-gradient(135deg,#1a2a1a,#0f1a0f);' +
-      'display:flex;align-items:center;justify-content:center;' +
-      'font-size:36px;font-weight:800;' +
-      'color:rgba(255,255,255,0.04);letter-spacing:-1px">' +
-      'FRESHFIT</div>';
-
-    // Prvý album — featured
-    var first = albums[0];
-    var firstImg = first.cover
-      ? '<img class="album-featured__img" src="'+optImg(first.cover, 960)+
-        '" data-fb="'+escHtml(first.cover)+'" alt="'+escHtml(first.title||'')+'" loading="lazy" decoding="async"'+IMG_FB+'>'
-      : placeholder;
-    var firstCount = (first.photos && first.photos.length > 0)
-      ? first.photos.length + ' fotografií' : 'Album';
-
-    var featured =
-      '<a class="album-featured" href="#" data-idx="0">' +
-      '<div class="album-featured__bg">' + firstImg + '</div>' +
-      '<div class="album-featured__overlay"></div>' +
-      '<div class="album-featured__content">' +
-      '<span class="album-featured__badge">' +
-      firstCount + '</span>' +
-      '<h2 class="album-featured__title">' +
-      escHtml(first.title||'Album') + '</h2>' +
-      (first.description
-        ? '<p class="album-featured__desc">' +
-          escHtml(first.description) + '</p>' : '') +
-      '<span class="album-featured__cta">Zobraziť album' +
-      '<svg width="14" height="14" viewBox="0 0 16 16" fill="none">' +
-      '<path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor"' +
-      ' stroke-width="1.5" stroke-linecap="round"' +
-      ' stroke-linejoin="round"/></svg></span>' +
-      '</div></a>';
-
-    container.innerHTML = featured;
-
-    // Ostatné albumy — grid
-    if(albums.length > 1) {
-      var grid = document.createElement('div');
-      grid.className = 'albums-grid-v2';
-
-      for(var i = 1; i < albums.length; i++) {
-        var a = albums[i];
-        var cnt = (a.photos && a.photos.length > 0)
-          ? a.photos.length + ' fotografií' : 'Album';
-        var imgHtml = a.cover
-          ? '<img src="'+optImg(a.cover, 640)+
-            '" data-fb="'+escHtml(a.cover)+'" alt="'+escHtml(a.title||'')+
-            '" loading="lazy" decoding="async"'+IMG_FB+'>'
-          : placeholder;
-
-        var card =
-          '<a class="album-card-v2" href="#" data-idx="'+i+'">' +
-          '<div class="album-card-v2__img">' + imgHtml +
-          '<div class="album-card-v2__hover">Zobraziť →</div>' +
-          '</div>' +
-          '<div class="album-card-v2__info">' +
-          '<span class="album-card-v2__count">' + cnt + '</span>' +
-          '<h3 class="album-card-v2__title">' +
-          escHtml(a.title||'Album') + '</h3>' +
-          '<time class="album-card-v2__date">' +
-          escHtml(a.date||'') + '</time>' +
-          '</div></a>';
-
-        grid.insertAdjacentHTML('beforeend', card);
-      }
-      container.appendChild(grid);
-    }
-
-    // Event listenery pre lightbox — data-idx
-    container.querySelectorAll('[data-idx]')
-      .forEach(function(el) {
-        el.addEventListener('click', function(e) {
-          e.preventDefault();
-          var idx = parseInt(this.getAttribute('data-idx'));
-          openAlbum(albums[idx]);
-        });
-      });
-  }
-
-  fetch('/api/albums')
-    .then(function(r) { return r.ok ? r.json() : Promise.reject(r.status); })
-    .then(renderAlbums)
-    .catch(function() {
-      document.getElementById('albums-container').innerHTML =
-        '<p class="albums-empty">Albumy sa nepodarilo načítať.</p>';
-    });
-})();
-</script>
-
-<!-- ============ COOKIE BANNER ============ -->
-<div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Nastavenia cookies" style="display:none;">
-  <div class="cookie-banner-inner">
-    <div class="cookie-banner-text">
-      <strong>Táto stránka používa cookies</strong>
-      <p>Používame cookies na zlepšenie vášho zážitku, analýzu návštevnosti a personalizáciu obsahu. Viac informácií nájdete v <a href="ochrana-udajov.html">Ochrane osobných údajov</a>.</p>
-    </div>
-    <div class="cookie-banner-btns">
-      <button class="btn btn-sm cookie-btn-decline" onclick="cookieDecline()">Odmietnuť</button>
-      <button class="btn btn-sm cookie-btn-custom" onclick="cookieCustomOpen()">Prispôsobiť</button>
-      <button class="btn btn-primary btn-sm" onclick="cookieAcceptAll()">Prijať všetky</button>
-    </div>
-  </div>
-</div>
-<div id="cookieModal" class="cookie-modal" style="display:none;" role="dialog" aria-modal="true" aria-label="Prispôsobiť cookies">
-  <div class="cookie-modal-box">
-    <div class="cookie-modal-header">
-      <h3>Nastavenia cookies</h3>
-      <button class="cookie-modal-close" onclick="cookieCustomClose()" aria-label="Zavrieť">✕</button>
-    </div>
-    <div class="cookie-modal-body">
-      <div class="cookie-row">
-        <div><div class="cookie-row-title">Nevyhnutné cookies</div><div class="cookie-row-desc">Zabezpečujú základné funkcie stránky. Nedajú sa vypnúť.</div></div>
-        <div class="cookie-toggle cookie-toggle-on" aria-disabled="true">ZAP</div>
-      </div>
-      <div class="cookie-row">
-        <div><div class="cookie-row-title">Analytické cookies</div><div class="cookie-row-desc">Pomáhajú nám pochopiť ako návštevníci používajú stránku (Google Analytics).</div></div>
-        <label class="cookie-toggle-wrap"><input type="checkbox" id="cookieAnalytics" checked /><span class="cookie-switch"></span></label>
-      </div>
-      <div class="cookie-row">
-        <div><div class="cookie-row-title">Marketingové cookies</div><div class="cookie-row-desc">Slúžia na zobrazovanie relevantnej reklamy na sociálnych sieťach.</div></div>
-        <label class="cookie-toggle-wrap"><input type="checkbox" id="cookieMarketing" /><span class="cookie-switch"></span></label>
-      </div>
-    </div>
-    <div class="cookie-modal-footer">
-      <button class="btn btn-outline btn-sm" onclick="cookieDecline()">Odmietnuť voliteľné</button>
-      <button class="btn btn-primary btn-sm" onclick="cookieSaveCustom()">Uložiť nastavenia</button>
-    </div>
-  </div>
-</div>
-<script>
-(function(){
-  var c = localStorage.getItem('ff_cookie_consent');
-  if (c) {
-    try {
-      var saved = JSON.parse(c);
-      if (typeof gtag === 'function') {
-        gtag('consent', 'update', {
-          analytics_storage: saved.analytics ? 'granted' : 'denied',
-          ad_storage:        saved.marketing ? 'granted' : 'denied'
-        });
-      }
-    } catch(e) {}
-  } else {
-    setTimeout(function(){ document.getElementById('cookieBanner').style.display='block'; }, 800);
-  }
-})();
-function cookieAcceptAll() {
-  localStorage.setItem('ff_cookie_consent', JSON.stringify({necessary:true,analytics:true,marketing:true}));
-  if (typeof gtag === 'function') gtag('consent','update',{analytics_storage:'granted',ad_storage:'granted'});
-  hideCookieBanner();
-}
-function cookieDecline() {
-  localStorage.setItem('ff_cookie_consent', JSON.stringify({necessary:true,analytics:false,marketing:false}));
-  if (typeof gtag === 'function') gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied'});
-  hideCookieBanner(); hideCookieModal();
-}
-function cookieSaveCustom() {
-  var a = document.getElementById('cookieAnalytics').checked;
-  var m = document.getElementById('cookieMarketing').checked;
-  localStorage.setItem('ff_cookie_consent', JSON.stringify({necessary:true,analytics:a,marketing:m}));
-  if (typeof gtag === 'function') gtag('consent','update',{analytics_storage:a?'granted':'denied',ad_storage:m?'granted':'denied'});
-  hideCookieBanner(); hideCookieModal();
-}
-function cookieCustomOpen()  { document.getElementById('cookieModal').style.display='flex'; }
-function cookieCustomClose() { hideCookieModal(); }
-function hideCookieBanner() {
-  var b = document.getElementById('cookieBanner');
-  b.style.opacity = '0'; b.style.transition = 'opacity 0.3s ease';
-  setTimeout(function(){ b.style.display='none'; }, 300);
-}
-function hideCookieModal() { document.getElementById('cookieModal').style.display='none'; }
-document.addEventListener('keydown', function(e){ if(e.key==='Escape') hideCookieModal(); });
-</script>
-
-<script>
-(function(){
-  function run(){
-    var d=new Date(),day=d.getDay(),m=d.getHours()*60+d.getMinutes();
-    var o=(day>=1&&day<=5)?7*60:8*60, c=(day>=1&&day<=5)?20*60:18*60;
-    var open=m>=o&&m<c;
-    document.querySelectorAll('.open-badge').forEach(function(el){
-      el.className='open-badge '+(open?'is-open':'is-closed');
-      el.querySelector('.open-label').textContent=open?'Teraz otvorené':'Teraz zatvorené';
-    });
-  }
-  run(); setInterval(run, 60000);
-})();
-</script>
+<script defer src="/vendor/site-interactions.js"></script>
+<script defer src="/vendor/site-motion.js"></script>
 </body>
 </html>

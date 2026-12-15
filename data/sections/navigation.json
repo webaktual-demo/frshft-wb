@@ -1,0 +1,36 @@
+{
+  "items": [
+    {
+      "label": "Oznamy",
+      "target": "#oznam"
+    },
+    {
+      "label": "Prečo my",
+      "target": "#why"
+    },
+    {
+      "label": "Služby",
+      "target": "#services"
+    },
+    {
+      "label": "Cenník",
+      "target": "#pricing"
+    },
+    {
+      "label": "Tréneri",
+      "target": "#treneri"
+    },
+    {
+      "label": "Galéria",
+      "target": "/galeria"
+    },
+    {
+      "label": "Kontakt",
+      "target": "#contact"
+    }
+  ],
+  "cta": {
+    "label": "Začnite dnes",
+    "target": "#contact"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Najčastejšie otázky",
+  "lead": "",
+  "visible": true,
+  "items": [
+    {
+      "id": "zaciatocnici",
+      "question": "Je to vhodné pre začiatočníkov?",
+      "answer": "Áno, naši tréneri sa prispôsobia každému bez ohľadu na kondíciu. Nezáleží na tom, či ste nikdy pred tým necvičili alebo máte dlhú pauzu — privítame vás a ukážeme vám, kde začať.",
+      "visible": true
+    },
+    {
+      "id": "satne",
+      "question": "Sú tam sprchy a šatne?",
+      "answer": "Áno, k dispozícii sú plne vybavené šatne aj sprchy. Môžete prísť priamo do práce alebo kamkoľvek — po tréningu si dáte sprchu a odídete svieži.",
+      "visible": true
+    },
+    {
+      "id": "parkovanie",
+      "question": "Kde parkovať?",
+      "answer": "Parkovanie sa nachádza vedľa budovy, pri pošte.",
+      "visible": true
+    },
+    {
+      "id": "prvy-trening",
+      "question": "Čo priniesť na prvý tréning?",
+      "answer": "Pohodlné oblečenie, čistú vnútornú obuv a dobrú náladu. Uterák si môžete požičať priamo u nás.",
+      "priceId": "uterak",
+      "visible": true
+    },
+    {
+      "id": "multisport",
+      "question": "Akceptujete MultiSport?",
+      "answer": "Áno, MultiSport kartu akceptujeme. Okrem toho platíte aj kartou aj v hotovosti — ako vám to vyhovuje.",
+      "visible": true
+    },
+    {
+      "id": "skupinove-lekcie",
+      "question": "Ako sa prihlásiť na skupinovú lekciu?",
+      "answer": "Kontaktujte nás telefonicky alebo osobne na recepcii. Skupinové lekcie prebiehajú pravidelne — opýtajte sa nás na aktuálny rozvrh.",
+      "visible": true
+    }
+  ]
+}

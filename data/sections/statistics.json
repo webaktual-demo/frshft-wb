@@ -1,0 +1,55 @@
+{
+  "title": "Fresh Fit v číslach",
+  "visible": true,
+  "items": [
+    {
+      "id": "stanovistia",
+      "showInOverview": false,
+      "value": "100+",
+      "label": "stanovíšť na cvičenie",
+      "visible": true
+    },
+    {
+      "id": "treningy",
+      "showInHero": true,
+      "showInOverview": false,
+      "value": "20+",
+      "label": "druhov tréningu",
+      "visible": true
+    },
+    {
+      "id": "clenovia",
+      "showInHero": true,
+      "heroLabel": "Spokojných členov",
+      "value": "400+",
+      "label": "členov, ktorí nám dôverujú",
+      "visible": true
+    },
+    {
+      "id": "skusenosti",
+      "value": "15",
+      "label": "rokov skúseností",
+      "visible": true
+    },
+    {
+      "id": "tyzden",
+      "value": "7",
+      "label": "dní v týždni",
+      "visible": true
+    },
+    {
+      "id": "plocha",
+      "value": "800 m²",
+      "label": "priestoru pre váš tréning",
+      "visible": true
+    },
+    {
+      "id": "rok",
+      "showInHero": true,
+      "showInOverview": false,
+      "value": "365",
+      "label": "dní v roku",
+      "visible": true
+    }
+  ]
+}

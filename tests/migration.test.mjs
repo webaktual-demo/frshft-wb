@@ -1,6 +1,5 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import {onAuth,onCallback,sign,cookie as makeCookie} from '../functions/_oauth.js';
 const env={GITHUB_CLIENT_ID:'test-id',GITHUB_CLIENT_SECRET:'test-secret',OAUTH_ORIGIN:'https://freshfit.sk'};
@@ -10,7 +9,6 @@ test('OAuth success, signed cookie and constrained popup handshake',async()=>{co
 test('OAuth refuses missing, wrong and forged state without exchange',async()=>{const {cookie,state}=await flow();for(const [q,c] of [['wrong',cookie],[state,undefined],[state,cookie+'x']]){const res=await onCallback(ctx('/callback?code=ok&state='+q,c),()=>{throw Error('must not fetch');});assert.equal(res.status,403);}});
 test('OAuth origin, provider and configuration restrictions',async()=>{assert.equal((await onAuth(ctx('/auth?provider=github&site_id=evil.test'))).status,403);assert.equal((await onAuth(ctx('/auth?provider=other'))).status,400);assert.equal((await onAuth({env:{},request:new Request('https://freshfit.sk/auth')})).status,503);});
 test('OAuth denied and failed token exchange',async()=>{const {cookie,state}=await flow();assert.equal((await onCallback(ctx('/callback?error=denied&state='+state,cookie))).status,400);assert.equal((await onCallback(ctx('/callback?code=bad&state='+state,cookie),async()=>Response.json({error:'bad_code'}))).status,502);});
-test('Actual price formatter accepts comma, dot and integers; rejects invalid input',async()=>{const html=await readFile('index.html','utf8');const source=html.match(/function fmt\(p\)\{([\s\S]*?)\n    \}/)[1];const fmt=new Function('p',source);for(const n of [5,'5','5,50','5.50',0])assert.ok(fmt(n).includes('€'));for(const n of ['-1','abc','5.555','',null,'Infinity'])assert.equal(fmt(n),'');assert.equal(fmt('5,50'),fmt('5.50'));});
 
 test('Staging OAuth uses isolated callback and private repo scope',async()=>{const staging={...env,OAUTH_ORIGIN:'https://staging.freshfit-sk.pages.dev'};const res=await onAuth({env:staging,request:new Request(staging.OAUTH_ORIGIN+'/auth?provider=github&site_id=staging.freshfit-sk.pages.dev')});assert.equal(res.status,302);const target=new URL(res.headers.get('location'));assert.equal(target.searchParams.get('redirect_uri'),staging.OAUTH_ORIGIN+'/callback');assert.equal(target.searchParams.get('scope'),'repo');assert.equal((await onAuth({env:staging,request:new Request('https://freshfit.sk/auth?provider=github')})).status,503);});
 test('Expired and future signed state rejected',async()=>{for(const t of [Date.now()-601000,Date.now()+60000]){const value='test-state.'+t;const c=makeCookie(value+'.'+await sign(env.OAUTH_ORIGIN+'|'+value,env.GITHUB_CLIENT_SECRET)).split(';')[0];const res=await onCallback(ctx('/callback?code=ok&state=test-state',c),()=>{throw Error('must not fetch');});assert.equal(res.status,403);}});

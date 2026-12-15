@@ -1,0 +1,43 @@
+{
+  "title": "Trénujte tak, ako vám to vyhovuje.",
+  "lead": "Či si prídete zacvičiť po práci, zlepšiť kondíciu alebo si jednoducho vyčistiť hlavu, u nás nájdete všetko pod jednou strechou.",
+  "visible": true,
+  "items": [
+    {
+      "id": "kardio",
+      "title": "Kardio zóna",
+      "text": "Moderné pásy, bicykle a eliptické trenažéry pre lepšiu kondíciu a spaľovanie kalórií.",
+      "visible": true
+    },
+    {
+      "id": "silovy-trening",
+      "title": "Silový tréning",
+      "text": "Kompletné vybavenie pre začiatočníkov aj pokročilých.",
+      "visible": true
+    },
+    {
+      "id": "skupinove-cvicenia",
+      "title": "Skupinové cvičenia",
+      "text": "Energia skupiny a vedenie skúsených trénerov.",
+      "visible": true
+    },
+    {
+      "id": "solarium",
+      "title": "Solárium",
+      "text": "Oddych a príjemné opálenie po tréningu.",
+      "visible": true
+    },
+    {
+      "id": "vibracna-plosina",
+      "title": "Vibračná plošina",
+      "text": "Regenerácia svalov a podpora krvného obehu.",
+      "visible": true
+    },
+    {
+      "id": "sebaobrana",
+      "title": "Sebaobrana",
+      "text": "Praktické tréningy pod vedením skúsených inštruktorov.",
+      "visible": true
+    }
+  ]
+}

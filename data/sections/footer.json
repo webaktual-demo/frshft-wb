@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "label": "Prečo my",
+      "target": "#why"
+    },
+    {
+      "label": "Služby",
+      "target": "#services"
+    },
+    {
+      "label": "Cenník",
+      "target": "#pricing"
+    },
+    {
+      "label": "Priestory",
+      "target": "#priestory"
+    },
+    {
+      "label": "Kontakt",
+      "target": "#contact"
+    }
+  ],
+  "socialTitle": "Sledujte nás online.",
+  "socialLead": "Novinky, tipy na tréning, pohľady do zákulisia a aktuálne akcie — všetko na našich sociálnych sieťach.",
+  "facebook": "https://www.facebook.com/profile.php?id=61559755617984",
+  "instagram": "https://www.instagram.com/fresh_fit_prievidza/"
+}
