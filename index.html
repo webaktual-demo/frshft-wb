@@ -1239,7 +1239,11 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') hideCooki
     var g=document.getElementById('cms-pricing-grid');
     if(!g)return;
     function fmt(p){
-      var s=(+p).toFixed(2);
+      var raw=String(p).trim();
+      if(!/^[0-9]+([.,][0-9]{1,2})?$/.test(raw))return '';
+      var value=Number(raw.replace(',', '.'));
+      if(!Number.isFinite(value))return '';
+      var s=value.toFixed(2);
       if(s.slice(-3)==='.00')return s.slice(0,-3)+' €';
       var pts=s.split('.');
       return pts[0]+'<span>,</span>'+pts[1]+' €';
@@ -1261,13 +1265,12 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') hideCooki
 <!-- ============ OZNAM LOADER ============ -->
 <script>
 (function(){
-  // Netlify Image CDN — resize + webp on-the-fly (len na nasadenom webe)
+  // Build-time image variants; original remains the fallback.
   function optImg(path, w){
     if(!path) return path;
-    if(location.hostname==='localhost' || location.hostname==='127.0.0.1') return path;
     if(/^https?:\/\//i.test(path)) return path;
     var p = path.charAt(0)==='/' ? path : '/'+path;
-    return '/.netlify/images?url=' + encodeURIComponent(p) + '&w=' + w + '&q=80';
+    return '/optimized/' + w + p + '.webp';
   }
   fetch('/data/oznam.json')
     .then(function(r){return r.ok?r.json():null;})
@@ -1517,13 +1520,12 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') hideCooki
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function escAttr(s){ return esc(s).replace(/"/g,'&quot;'); }
-  // Netlify Image CDN — resize + webp on-the-fly (len na nasadenom webe)
+  // Build-time image variants; original remains the fallback.
   function optImg(path, w){
     if(!path) return path;
-    if(location.hostname==='localhost' || location.hostname==='127.0.0.1') return path;
     if(/^https?:\/\//i.test(path)) return path;
     var p = path.charAt(0)==='/' ? path : '/'+path; // normalizuj na cestu so '/'
-    return '/.netlify/images?url=' + encodeURIComponent(p) + '&w=' + w + '&q=80';
+    return '/optimized/' + w + p + '.webp';
   }
   // reálna hodnota? prázdne a zástupné "XXX"/"@XXXXXX" sa neberú
   function realVal(s){ s = (s==null?'':String(s)).trim(); if(!s) return ''; if(/x{2,}/i.test(s)) return ''; return s; }

@@ -2,6 +2,10 @@ backend:
   name: github
   repo: webaktual-demo/frshft-wb
   branch: main
+  base_url: https://freshfit.sk
+  auth_endpoint: auth
+  auth_scope: repo
+  site_domain: freshfit.sk
 
 media_folder: "images/gallery"
 public_folder: "/images/gallery"
@@ -53,7 +57,7 @@ collections:
             widget: list
             fields:
               - {label: Názov, name: name, widget: string}
-              - {label: "Cena (€)", name: price, widget: number}
+              - {label: "Cena (€)", name: price, widget: string, pattern: ['^[0-9]+([.,][0-9]{1,2})?$', "Zadajte cenu napr. 5, 5,50 alebo 5.50 bez znaku eura."]}
               - {label: "Popis (krátky subtitle)", name: description, widget: string, required: false}
               - {label: "Odznak (napr. Zľava, Výhodná, Šetríte 57 €)", name: badge, widget: string, required: false}
               - {label: "Zvýraznená (BESTSELLER)", name: featured,

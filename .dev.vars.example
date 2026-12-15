@@ -1,0 +1,4 @@
+﻿# Local secrets only; copy to .dev.vars and fill privately.
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+OAUTH_ORIGIN=https://freshfit.sk

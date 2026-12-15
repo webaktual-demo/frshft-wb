@@ -533,13 +533,12 @@ menu.querySelectorAll("a").forEach(a => {
   function escHtml(s) {
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
-  // Netlify Image CDN — resize + webp on-the-fly (len na nasadenom webe)
+  // Build-time image variants; original remains the fallback.
   function optImg(path, w){
     if(!path) return path;
-    if(location.hostname==='localhost' || location.hostname==='127.0.0.1') return path;
     if(/^https?:\/\//i.test(path)) return path;
     var p = path.charAt(0)==='/' ? path : '/'+path; // normalizuj na cestu so '/'
-    return '/.netlify/images?url=' + encodeURIComponent(p) + '&w=' + w + '&q=80';
+    return '/optimized/' + w + p + '.webp';
   }
   // onerror fallback na originál (ak optimalizovaná URL zlyhá)
   var IMG_FB = ' onerror="if(this.dataset.done)return;this.dataset.done=1;this.onerror=null;this.src=this.dataset.fb;"';

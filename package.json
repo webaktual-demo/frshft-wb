@@ -1,0 +1,16 @@
+{
+  "name": "freshfit-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "dev": "wrangler pages dev dist"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "sharp": "0.35.6",
+    "wrangler": "^4.173.1",
+    "yaml": "^2.9.1"
+  }
+}

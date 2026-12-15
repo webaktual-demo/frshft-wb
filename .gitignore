@@ -5,3 +5,17 @@ node_modules/
 dist/
 .claude/
 *.zip
+
+.migration/
+.dev.vars*
+.wrangler/
+.env.*
+!.dev.vars.example
+
+.agents/
+.codex/
+.aws/
+*.pem
+*.key
+*.pfx
+*.log
