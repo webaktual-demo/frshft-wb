@@ -90,27 +90,6 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 <link rel="manifest" href="site.webmanifest" />
 <meta name="theme-color" content="#0f0f0f" />
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied' });
-</script>
-<script>
-  /* GA sa načíta pri prvej interakcii (najneskôr 8 s po načítaní) — nebrzdí štart; volania gtag()
-     sa medzitým zbierajú v dataLayer, súhlas (consent) funguje rovnako */
-  (function(){
-    function load(){ if (window.__gaLoaded) return; window.__gaLoaded = 1;
-      var s = document.createElement('script'); s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-60BRLKL03H'; document.head.appendChild(s); }
-    function later(){ setTimeout(function(){ (window.requestIdleCallback || setTimeout)(load); }, 8000); }
-    if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
-    ['pointerdown', 'keydown', 'scroll'].forEach(function(e){ window.addEventListener(e, load, { once: true, passive: true }); });
-  })();
-</script>
-<script>
-  gtag('js', new Date());
-  gtag('config', 'G-60BRLKL03H');
-</script>
 <meta name="robots" content="noindex" />
 <style>
 /* ── Subpage hero ── */
@@ -217,28 +196,8 @@
   font-style: italic;
 }
 
-/* ── Cookies reset btn ── */
-.gdpr-cookie-reset {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
-  padding: 10px 20px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text);
-  cursor: pointer;
-  font-family: inherit;
-  transition: background 0.2s, border-color 0.2s;
-}
-.gdpr-cookie-reset:hover {
-  background: #e9ecef;
-  border-color: #ccc;
-}
 </style>
+<script defer src="/vendor/privacy-cleanup.js"></script>
 </head>
 <body>
 <div id="ff-legacy" role="main">
@@ -297,7 +256,7 @@
       <div class="gdpr-section">
         <div class="gdpr-section-num">01</div>
         <h2>Prevádzkovateľ</h2>
-        <p>Prevádzkovateľom webovej stránky <strong>www.freshfit.sk</strong> je:</p>
+        <p>Prevádzkovateľom webovej stránky <strong>freshfit.sk</strong> je:</p>
         <p>
           Obchodné meno: <strong>M.S.-MONT, s.r.o.</strong><br />
           Sídlo: <strong>A. Mišúta 23, 971 01 Prievidza</strong><br />
@@ -306,36 +265,22 @@
         </p>
       </div>
 
-      <!-- 2. Aké údaje zbierame -->
-      <div class="gdpr-section">
+            <div class="gdpr-section">
         <div class="gdpr-section-num">02</div>
-        <h2>Aké údaje zbierame</h2>
-        <p>
-          Táto webová stránka používa <strong>Google Analytics 4 (GA4)</strong> — nástroj na analýzu návštevnosti.
-          GA4 zbiera anonymizované údaje o správaní návštevníkov: navštívené stránky, čas strávený na stránke, typ zariadenia.
-          Tieto údaje <strong>neobsahujú osobne identifikovateľné informácie</strong>.
-        </p>
-        <p>
-          Dáta sa zbierajú <strong>iba po udelení súhlasu</strong> návštevníkom prostredníctvom cookie bannera.
-          V prípade odmietnutia analytických cookies beží GA4 v cookieless móde bez zberu osobných dát.
-        </p>
+        <h2>Technické údaje pri návšteve</h2>
+        <p>Pri načítaní stránky dostáva poskytovateľ hostingu Cloudflare technické údaje potrebné na doručenie stránky a ochranu služby. Môže ísť o IP adresu, čas požiadavky, požadovanú adresu a údaje o prehliadači. Pri riešení prevádzkových alebo bezpečnostných udalostí môžu byť tieto údaje súčasťou technických záznamov.</p>
       </div>
 
-      <!-- 3. Účel spracovania -->
-      <div class="gdpr-section">
+            <div class="gdpr-section">
         <div class="gdpr-section-num">03</div>
-        <h2>Účel spracovania</h2>
-        <p>Analýza návštevnosti za účelom zlepšenia obsahu a funkčnosti webovej stránky.</p>
+        <h2>Telefonický a e-mailový kontakt</h2>
+        <p>Ak nás kontaktujete telefonicky alebo e-mailom, údaje, ktoré nám poskytnete, používame na vybavenie vašej otázky alebo požiadavky.</p>
       </div>
 
-      <!-- 4. Doba uchovávania -->
-      <div class="gdpr-section">
+            <div class="gdpr-section">
         <div class="gdpr-section-num">04</div>
-        <h2>Doba uchovávania</h2>
-        <p>
-          Google Analytics uchováva dáta štandardne <strong>14 mesiacov</strong>.
-          Viac informácií nájdete v <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Zásadách ochrany súkromia Google</a>.
-        </p>
+        <h2>Externé odkazy</h2>
+        <p>Google Maps, Facebook a Instagram otvárate kliknutím na odkaz. Po prechode na externú stránku sa na ňu vzťahujú pravidlá ochrany súkromia jej prevádzkovateľa.</p>
       </div>
 
       <!-- 5. Práva dotknutej osoby -->
@@ -352,18 +297,11 @@
         <p>Pre uplatnenie práv nás kontaktujte na <a href="mailto:msmont@inmail.sk">msmont@inmail.sk</a>.</p>
       </div>
 
-      <!-- 6. Cookies -->
-      <div class="gdpr-section">
+            <div class="gdpr-section">
         <div class="gdpr-section-num">06</div>
         <h2>Cookies</h2>
-        <p>
-          Stránka používa analytické cookies od Google Analytics.
-          Svoj súhlas môžete kedykoľvek odvolať kliknutím na tlačidlo nižšie — alebo vymazaním cookies vo vašom prehliadači.
-        </p>
-        <button class="gdpr-cookie-reset" onclick="localStorage.removeItem('ff_cookie_consent'); window.location.href='index.html';">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-          Zmeniť nastavenia cookies
-        </button>
+        <p>Verejná časť webu neobsahuje analytické ani marketingové značky. Ak prehliadač stále obsahuje dostupné cookies alebo nastavenie súhlasu z predchádzajúceho merania, stránka sa ich pri návšteve pokúsi odstrániť. Nastavenia a údaje webu môžete spravovať aj priamo v prehliadači.</p>
+        <p>Hosting a ochrana webu môžu používať technicky nevyhnutné cookies. Prihlásenie do administrácie používa GitHub a bezpečnostné mechanizmy na overenie prihlásenia.</p>
       </div>
 
     </div>

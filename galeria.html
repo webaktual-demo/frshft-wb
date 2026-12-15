@@ -90,27 +90,6 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 <link rel="manifest" href="site.webmanifest" />
 <meta name="theme-color" content="#0f0f0f" />
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied' });
-</script>
-<script>
-  /* GA sa načíta pri prvej interakcii (najneskôr 8 s po načítaní) — nebrzdí štart; volania gtag()
-     sa medzitým zbierajú v dataLayer, súhlas (consent) funguje rovnako */
-  (function(){
-    function load(){ if (window.__gaLoaded) return; window.__gaLoaded = 1;
-      var s = document.createElement('script'); s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-60BRLKL03H'; document.head.appendChild(s); }
-    function later(){ setTimeout(function(){ (window.requestIdleCallback || setTimeout)(load); }, 8000); }
-    if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
-    ['pointerdown', 'keydown', 'scroll'].forEach(function(e){ window.addEventListener(e, load, { once: true, passive: true }); });
-  })();
-</script>
-<script>
-  gtag('js', new Date());
-  gtag('config', 'G-60BRLKL03H');
-</script>
 <style>
 /* ── Subpage hero ── */
 .subpage-hero {
@@ -331,6 +310,7 @@
 .gallery-lb-prev:hover,
 .gallery-lb-next:hover { background: rgba(255,255,255,0.2); }
 </style>
+<script defer src="/vendor/privacy-cleanup.js"></script>
 </head>
 <body>
 <div id="ff-legacy" role="main">
@@ -440,7 +420,6 @@
       <div class="footer-credit">
         Web vytvoril <a href="https://webaktual.sk" target="_blank" rel="noopener">Webaktual</a>
         · <a href="ochrana-udajov.html">Ochrana osobných údajov</a>
-        · <button onclick="cookieCustomOpen()" class="footer-cookie-btn">Nastavenia cookies</button>
       </div>
     </div>
   </div>
@@ -655,91 +634,6 @@ menu.querySelectorAll("a").forEach(a => {
         '<p class="albums-empty">Albumy sa nepodarilo načítať.</p>';
     });
 })();
-</script>
-
-<!-- ============ COOKIE BANNER ============ -->
-<div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Nastavenia cookies" style="display:none;">
-  <div class="cookie-banner-inner">
-    <div class="cookie-banner-text">
-      <strong>Táto stránka používa cookies</strong>
-      <p>Používame cookies na zlepšenie vášho zážitku, analýzu návštevnosti a personalizáciu obsahu. Viac informácií nájdete v <a href="ochrana-udajov.html">Ochrane osobných údajov</a>.</p>
-    </div>
-    <div class="cookie-banner-btns">
-      <button class="btn btn-sm cookie-btn-decline" onclick="cookieDecline()">Odmietnuť</button>
-      <button class="btn btn-sm cookie-btn-custom" onclick="cookieCustomOpen()">Prispôsobiť</button>
-      <button class="btn btn-primary btn-sm" onclick="cookieAcceptAll()">Prijať všetky</button>
-    </div>
-  </div>
-</div>
-<div id="cookieModal" class="cookie-modal" style="display:none;" role="dialog" aria-modal="true" aria-label="Prispôsobiť cookies">
-  <div class="cookie-modal-box">
-    <div class="cookie-modal-header">
-      <h3>Nastavenia cookies</h3>
-      <button class="cookie-modal-close" onclick="cookieCustomClose()" aria-label="Zavrieť">✕</button>
-    </div>
-    <div class="cookie-modal-body">
-      <div class="cookie-row">
-        <div><div class="cookie-row-title">Nevyhnutné cookies</div><div class="cookie-row-desc">Zabezpečujú základné funkcie stránky. Nedajú sa vypnúť.</div></div>
-        <div class="cookie-toggle cookie-toggle-on" aria-disabled="true">ZAP</div>
-      </div>
-      <div class="cookie-row">
-        <div><div class="cookie-row-title">Analytické cookies</div><div class="cookie-row-desc">Pomáhajú nám pochopiť ako návštevníci používajú stránku (Google Analytics).</div></div>
-        <label class="cookie-toggle-wrap"><input type="checkbox" id="cookieAnalytics" checked /><span class="cookie-switch"></span></label>
-      </div>
-      <div class="cookie-row">
-        <div><div class="cookie-row-title">Marketingové cookies</div><div class="cookie-row-desc">Slúžia na zobrazovanie relevantnej reklamy na sociálnych sieťach.</div></div>
-        <label class="cookie-toggle-wrap"><input type="checkbox" id="cookieMarketing" /><span class="cookie-switch"></span></label>
-      </div>
-    </div>
-    <div class="cookie-modal-footer">
-      <button class="btn btn-outline btn-sm" onclick="cookieDecline()">Odmietnuť voliteľné</button>
-      <button class="btn btn-primary btn-sm" onclick="cookieSaveCustom()">Uložiť nastavenia</button>
-    </div>
-  </div>
-</div>
-<script>
-(function(){
-  var c = localStorage.getItem('ff_cookie_consent');
-  if (c) {
-    try {
-      var saved = JSON.parse(c);
-      if (typeof gtag === 'function') {
-        gtag('consent', 'update', {
-          analytics_storage: saved.analytics ? 'granted' : 'denied',
-          ad_storage:        saved.marketing ? 'granted' : 'denied'
-        });
-      }
-    } catch(e) {}
-  } else {
-    setTimeout(function(){ document.getElementById('cookieBanner').style.display='block'; }, 800);
-  }
-})();
-function cookieAcceptAll() {
-  localStorage.setItem('ff_cookie_consent', JSON.stringify({necessary:true,analytics:true,marketing:true}));
-  if (typeof gtag === 'function') gtag('consent','update',{analytics_storage:'granted',ad_storage:'granted'});
-  hideCookieBanner();
-}
-function cookieDecline() {
-  localStorage.setItem('ff_cookie_consent', JSON.stringify({necessary:true,analytics:false,marketing:false}));
-  if (typeof gtag === 'function') gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied'});
-  hideCookieBanner(); hideCookieModal();
-}
-function cookieSaveCustom() {
-  var a = document.getElementById('cookieAnalytics').checked;
-  var m = document.getElementById('cookieMarketing').checked;
-  localStorage.setItem('ff_cookie_consent', JSON.stringify({necessary:true,analytics:a,marketing:m}));
-  if (typeof gtag === 'function') gtag('consent','update',{analytics_storage:a?'granted':'denied',ad_storage:m?'granted':'denied'});
-  hideCookieBanner(); hideCookieModal();
-}
-function cookieCustomOpen()  { document.getElementById('cookieModal').style.display='flex'; }
-function cookieCustomClose() { hideCookieModal(); }
-function hideCookieBanner() {
-  var b = document.getElementById('cookieBanner');
-  b.style.opacity = '0'; b.style.transition = 'opacity 0.3s ease';
-  setTimeout(function(){ b.style.display='none'; }, 300);
-}
-function hideCookieModal() { document.getElementById('cookieModal').style.display='none'; }
-document.addEventListener('keydown', function(e){ if(e.key==='Escape') hideCookieModal(); });
 </script>
 
 <script>
