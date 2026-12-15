@@ -38,7 +38,7 @@ Implementačný commit je `11f8b3e`. Sprievodný dokumentačný commit nesie ná
 
 [Staging](https://staging.freshfit-sk.pages.dev/) · [Staging CMS](https://staging.freshfit-sk.pages.dev/admin/)
 
-Východisková verejná HTTP kontrola preukázala samostatné nastavenie stagingového CMS. `/auth` vrátil 302 na GitHub s callbackom na stagingovom hoste a samostatný `/callback` bez stavu vrátil 403. Produkčný verejný web ešte používa starú integráciu analytiky a starý odkaz na sitemap v robots.txt. Opravy z etapy 02 sú pripravené v kóde kandidáta a na stagingu.
+Po pushi `06f6abb` odpovedal stagingový domov HTTP 200 s pôvodnými cestami hero fotografií, skráteným textom a 14 cenovými riadkami priamo v HTML. `/galeria` obsahovala statický album a `/galeria.html` presmerovala stavom 308 na `/galeria`. Staging má `X-Robots-Tag: noindex` a `Disallow: /`. CMS config vrátil `locale: sk`, vetvu `staging` a stagingový origin. `/auth` vrátil 302 na GitHub s callbackom na stagingovom hoste a samostatný `/callback` bez stavu vrátil 403. Produkčný verejný web ešte používa starú integráciu analytiky a starý odkaz na sitemap v robots.txt. Opravy z etapy 02 sú pripravené v kóde kandidáta a na stagingu.
 
 ## Manuálny test po nasadení na staging
 
