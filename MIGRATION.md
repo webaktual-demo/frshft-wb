@@ -1,6 +1,6 @@
 # MIGRATION – FreshFit.sk, etapa 1
 
-Stav: pripravené lokálne, bez pushu, nasadenia, účtov a zmien DNS. Skutočný OAuth a CMS zápis sú bránou etapy 2.
+Stav: migracne commity bbbfca6 a 125d24b boli uspesne pushnute na GitHub main bez force pushu. GitHub autentifikacia aj klientsky Write pristup su overene. Cloudflare Pages a DNS sa zatial nenastavovali.
 
 ## Záloha a zjednotenie
 
@@ -158,3 +158,14 @@ git -C C:/Users/gebrl/Desktop/frshft-wb-main/.migration/remote push origin main
 Push nepou??va force a pr?padn? s?be?n? aktualiz?ciu bezpe?ne odmietne. Ak chcete, aby push dokon?il agent, sta?? po prihl?sen? ozn?mi?, ?e GitHub pr?stup je pripraven?. Pri Cloudflare pou?ite prehliada? prihl?sen? ako webaktual.demo@gmail.com; CLI ??et sa tu nemenil.
 
 Fin?lne lok?lne testy: 8/8 ?spe?n?ch vr?tane staging callback/scope a odmietnutia expirovan?ho aj bud?ceho podp?san?ho state. Produk?n? aj staging build ?spe?n? (1 aktu?lny album, 124 variantov obr?zkov); oba generovan? CMS configy skontrolovan?. Build/config a secret scan reporty s? lok?lne v .migration. Skuto?n? cloudov? kroky ?akaj? na autentifik?ciu a manu?lnu konfigur?ciu pod?a vy??ie uveden?ho postupu.
+
+
+## Aktualizacia: GitHub publikovanie po prihlaseni
+
+- Credential Manager obsahuje viac GitHub uctov. Ucet bol explicitne vybrany cez `credential.https://github.com.username=webaktual-demo` iba pre konkretny prikaz; globalna konfiguracia ani pristupy sa nemenili.
+- GitHub API potvrdilo identitu `webaktual-demo`, zapisove opravnenie do repozitara a pre klienta `freshfitprievidza` opravnenie `write`. Produkcna main pri kontrole nebola chranena proti priamym commitom CMS.
+- Opatovny fetch pred pushom: vzdialena main stale `e08974e3f7766823fdb6aa2025cdd3c3ee0b48d0`; ziadne nove klientske commity na integraciu. Vsetky datove JSON zostali voci tejto main nezmenene.
+- Opakovany scan: 88 povolenych zdrojovych suborov, bez detekovanych credential vzorov a bez lokalnych zaloh/konfiguracii. Cisty pracovny strom a kontrola whitespace.
+- Uspesny bezny push `e08974e..125d24b main -> main`; implementacny commit `bbbfca6` a dokumentacny commit `125d24b` su na GitHube. Tato aktualizacia dokumentacie bude ulozena dalsim commitom; staging sa vytvara z vyslednej aktualizovanej main. Vysledne SHA oboch vetiev su v zaverecnom reporte.
+- Cloudflare CLI nebolo v tomto kroku pouzite. Omylom vytvoreny Worker `frshft-wb` zostava nepouzity a bez zmien. Cielom zostava Git-integrated Cloudflare Pages `freshfit-sk` pod uctom `webaktual.demo@gmail.com`, s manualnou konfiguraciou podla tabuliek vyssie.
+- DNS, public/private viditelnost repozitara, klientske opravnenia a existujuce externe ucty zostali nezmenene. Skutocne OAuth prihlasenie a Pages automaticky deployment sa potvrdia az po manualnom nastaveni Pages a OAuth secrets. Starsie odseky o zlyhanom pushi su historicky zaznam pred prihlasenim.
