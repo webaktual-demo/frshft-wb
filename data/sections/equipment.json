@@ -4,25 +4,42 @@
   "visible": true,
   "items": [
     {
-      "id": "jednorucky",
-      "title": "Jednoručky",
-      "text": "Jednoručky stupňované po 1 kg až do 70 kg.",
-      "category": "silove",
-      "visible": true
-    },
-    {
       "id": "hip-thrust",
       "title": "Hip Thrust",
       "text": "Jediný stroj daného typu v Prievidzi.",
       "category": "specialne",
-      "visible": true
+      "visible": true,
+      "photo": {
+        "src": "/images/demo/demo-silova-zona.webp",
+        "alt": "Dočasný pohľad na silovú zónu Fresh Fit",
+        "caption": "Demo · pohľad na silovú zónu.",
+        "crop": "center"
+      }
+    },
+    {
+      "id": "jednorucky",
+      "title": "Jednoručky",
+      "text": "Jednoručky stupňované po 1 kg až do 70 kg.",
+      "category": "silove",
+      "visible": true,
+      "photo": {
+        "src": "/images/priestory/7.webp",
+        "alt": "Rad jednoručiek v priestoroch Fresh Fit",
+        "crop": "center"
+      }
     },
     {
       "id": "orloj",
       "title": "Orloj",
       "text": "Univerzálny stroj na hrudník a ramená.",
       "category": "specialne",
-      "visible": true
+      "visible": true,
+      "photo": {
+        "src": "/images/demo/demo-posilnovna.webp",
+        "alt": "Dočasný pohľad do posilňovne Fresh Fit",
+        "caption": "Demo · pohľad do posilňovne.",
+        "crop": "center"
+      }
     }
   ]
 }

@@ -1,19 +1,12 @@
 {
   "title": "Solárium",
-  "lead": "Oddych a príjemné opálenie po tréningu.",
+  "lead": "Solárium nájdete priamo vo Fresh Fit. Na dostupnosť sa opýtajte na recepcii.",
   "visible": true,
-  "photos": [
-    {
-      "src": "/images/gallery/oznam-solarium.webp",
-      "alt": "Solárium vo Fresh Fit",
-      "crop": "center"
-    },
-    {
-      "src": "/images/solarium/sol-off.webp",
-      "alt": "Pohľad na solárium",
-      "crop": "center"
-    }
-  ],
+  "photo": {
+    "src": "/images/solarium/sol-green.webp",
+    "alt": "Zapnuté solárium v priestoroch Fresh Fit",
+    "crop": "center"
+  },
   "priceId": "solarium",
   "cta": {
     "label": "Opýtajte sa nás",

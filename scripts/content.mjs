@@ -5,7 +5,7 @@ import { migratePricing, migrateVouchers, migrateHero, priceCategories } from '.
 
 const slug = /^[a-z][a-z0-9-]{1,39}$/;
 const cropOptions = new Set(['center', 'top', 'bottom', 'left', 'right']);
-const sectionFiles = ['navigation','hero','statistics','fitness','equipment','services','solarium',
+const sectionFiles = ['navigation','hero','statistics','fitness','fitness-zones','equipment','services','solarium',
   'pricing','vouchers','trainers','gallery','first-visit','faq','contact','footer'];
 const eur = new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 });
 const eurDecimal = new Intl.NumberFormat('sk-SK', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 });
@@ -103,6 +103,11 @@ export async function loadContent({ root='.', branch='main' }={}) {
   for(const collection of cms.collections) for(const entry of collection.files??[]) {
     validateFields(records[entry.file],entry.fields,entry.file);
   }
+  const {words,firstWord}=sections.hero;
+  if(words.length<1||words.length>8||new Set(words).size!==words.length){
+    throw new Error('Úvodná obrazovka: zadajte 1 až 8 odlišných slov.');
+  }
+  if(!words.includes(firstWord)) sections.hero.firstWord=words[0];
 
   const demos=(await json('demo-assets.json')).items;
   if(!Array.isArray(demos)) throw new Error('data/demo-assets.json: očakáva sa zoznam items');
@@ -156,16 +161,15 @@ export async function loadContent({ root='.', branch='main' }={}) {
     return plan;
   }
   for(const id of ['statistics','equipment','services','faq']) uniqueIds(sections[id].items,id);
-  uniqueIds(sections.fitness.zones,'Zóny');
+  uniqueIds(sections['fitness-zones'].zones,'Zóny');
   for(const key of ['zones','items']) {
-    for(const section of [sections.fitness,sections.equipment,sections.services]) {
+    for(const section of [sections['fitness-zones'],sections.equipment,sections.services]) {
       for(const item of section[key]??[]) item.photo=await photo(item.photo,item.id,item.title);
     }
   }
   for(const key of ['photo','mobilePhoto']) sections.hero[key]=await photo(sections.hero[key],`Hero.${key}`);
-  for(const id of ['solarium','gallery']) {
-    sections[id].photos=await Promise.all(sections[id].photos.map((item,index)=>photo(item,`${id} foto ${index+1}`)));
-  }
+  sections.gallery.photos=await Promise.all(sections.gallery.photos.map((item,index)=>photo(item,`Galéria foto ${index+1}`)));
+  sections.solarium.photo=await photo(sections.solarium.photo??sections.solarium.photos?.[0],'Solárium');
   sections.solarium.price=lookup(sections.solarium.priceId,sections.solarium);
   for(const item of sections.faq.items) item.price=lookup(item.priceId,{visible:active(item)&&active(sections.faq)},false);
   for(const item of vouchers.items) {

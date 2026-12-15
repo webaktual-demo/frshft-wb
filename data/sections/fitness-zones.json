@@ -1,0 +1,22 @@
+{
+  "zones": [
+    {
+      "id": "silova",
+      "title": "Plnohodnotná silová zóna",
+      "text": "K dispozícii máte silové klietky, lavičky, vzpieračské platformy a voľné váhy na silový trojboj, vzpieranie aj funkčný silový tréning.",
+      "visible": true
+    },
+    {
+      "id": "kardio",
+      "title": "Klasická posilňovňa a kardio",
+      "text": "Klasická zóna zahŕňa stroje na izolované cviky, kladkové systémy, bežecké pásy a veslárske trenažéry.",
+      "visible": true
+    },
+    {
+      "id": "atmosfera",
+      "title": "Priateľská atmosféra",
+      "text": "Zakladáme si na priateľskej atmosfére a čistote, aby ste sa u nás cítili dobre od prvej návštevy.",
+      "visible": true
+    }
+  ]
+}

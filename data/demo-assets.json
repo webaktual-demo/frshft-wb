@@ -1,3 +1,6 @@
 {
-  "items": []
+  "items": [
+    {"src":"/images/demo/demo-silova-zona.webp","source":"Existujúci záber Fresh Fit images/priestory/9.webp","license":"Materiál poskytnutý Fresh Fit pre existujúcu galériu","placement":"Vybavenie – dočasný záber pri položke Hip Thrust"},
+    {"src":"/images/demo/demo-posilnovna.webp","source":"Existujúci záber Fresh Fit images/priestory/4.webp","license":"Materiál poskytnutý Fresh Fit pre existujúcu galériu","placement":"Vybavenie – dočasný záber pri položke Orloj"}
+  ]
 }

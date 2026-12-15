@@ -11,58 +11,232 @@ public_folder: /images/gallery
 slug:
   encoding: ascii
   clean_accents: true
-  sanitize_replacement: '-'
+  sanitize_replacement: "-"
 collections:
-  - name: settings
-    label: ⚙️ Nastavenia webu
+  - name: hero-screen
+    label: Úvodná obrazovka
+    description: Nadpis, striedajúce sa slová, fotky a štatistiky.
     files:
-      - name: main
-        label: Hlavné nastavenia
-        file: data/settings.json
+      - name: hero
+        label: Nadpis, fotografie a tlačidlá
+        file: data/sections/hero.json
         format: json
         fields:
-          - label: Hero – 1. riadok
-            name: hero_line1
+          - label: Začiatok nadpisu
+            name: headline
             widget: string
-          - label: Hero – 2. riadok (zelený)
-            name: hero_line2
-            widget: string
-          - label: Hero – podnadpis
-            name: hero_subtitle
-            widget: text
-            hint: Jedna až dve krátke vety. Podrobnosti patria do Fitness a Vybavenie.
             pattern:
-              - ^[\s\S]{1,160}$
+              - ^.{1,28}$
+              - Najviac 28 znakov.
+          - label: Krátky podnadpis
+            name: subtitle
+            widget: string
+            hint: Jedna až dve krátke vety o centre a lokalite.
+            pattern:
+              - ^.{1,160}$
               - Najviac 160 znakov.
-          - label: Hodiny Po–Pia
-            name: hours_weekday
-            widget: string
-            hint: "Zachovajte dva časy HH:MM, napr. Po–Pia: 07:00 – 20:00."
-          - label: Hodiny So–Ne
-            name: hours_weekend
-            widget: string
-            hint: "Zachovajte dva časy HH:MM, napr. Po–Pia: 07:00 – 20:00."
-          - label: Telefón
-            name: phone
-            widget: string
-          - label: Email
-            name: email
-            widget: string
-          - label: Adresa
-            name: address
-            widget: string
-            hint: Ulica a číslo, PSČ a mesto. Napr. A. Mišúta 23, 971 01 Prievidza.
-          - label: Pôvodný mapový odkaz
-            name: maps_url
+          - label: Rotujúce slová
+            name: words
+            widget: list
+            min: 1
+            max: 8
+            hint: Slová sa striedajú v poradí zoznamu.
+            field:
+              label: Slovo alebo krátke spojenie
+              name: word
+              widget: string
+              pattern:
+                - ^.{1,18}$
+                - Najviac 18 znakov.
+          - label: Slovo pri načítaní
+            name: firstWord
             widget: hidden
             required: false
-          - label: Verzia dát
-            name: contentVersion
-            widget: hidden
+          - label: Hlavná fotografia
+            name: photo
+            widget: object
+            required: true
+            fields:
+              - label: Fotografia
+                name: src
+                widget: image
+                hint: Nahrajte vlastný lokálny súbor. Externé URL sa nepoužívajú.
+                choose_url: false
+              - label: Alternatívny text
+                name: alt
+                widget: string
+                pattern:
+                  - ^.{1,150}$
+                  - Najviac 150 znakov.
+                hint: Stručne opíšte, čo fotografia zobrazuje.
+              - label: Popis fotografie
+                name: caption
+                widget: text
+                pattern:
+                  - ^[\s\S]{1,250}$
+                  - Najviac 250 znakov.
+                required: false
+              - label: Poloha výrezu
+                name: crop
+                widget: select
+                required: false
+                options:
+                  - label: Stred
+                    value: center
+                  - label: Hore
+                    value: top
+                  - label: Dole
+                    value: bottom
+                  - label: Vľavo
+                    value: left
+                  - label: Vpravo
+                    value: right
+                hint: Určuje viditeľnú časť pri orezaní fotografie.
+          - label: Mobilný výrez
+            name: mobilePhoto
+            widget: object
             required: false
-            default: 1
+            fields:
+              - label: Fotografia
+                name: src
+                widget: image
+                hint: Nahrajte vlastný lokálny súbor. Externé URL sa nepoužívajú.
+                choose_url: false
+              - label: Alternatívny text
+                name: alt
+                widget: string
+                pattern:
+                  - ^.{1,150}$
+                  - Najviac 150 znakov.
+                hint: Stručne opíšte, čo fotografia zobrazuje.
+              - label: Popis fotografie
+                name: caption
+                widget: text
+                pattern:
+                  - ^[\s\S]{1,250}$
+                  - Najviac 250 znakov.
+                required: false
+              - label: Poloha výrezu
+                name: crop
+                widget: select
+                required: false
+                options:
+                  - label: Stred
+                    value: center
+                  - label: Hore
+                    value: top
+                  - label: Dole
+                    value: bottom
+                  - label: Vľavo
+                    value: left
+                  - label: Vpravo
+                    value: right
+                hint: Určuje viditeľnú časť pri orezaní fotografie.
+          - label: Hlavné tlačidlo
+            name: primary
+            widget: object
+            fields:
+              - label: Text tlačidla
+                name: label
+                widget: string
+                pattern:
+                  - ^.{1,48}$
+                  - Najviac 48 znakov.
+              - label: Cieľ odkazu
+                name: target
+                widget: string
+                pattern:
+                  - ^.{1,250}$
+                  - Najviac 250 znakov.
+                hint: "Použite odkaz na sekciu, napríklad #contact alebo #pricing, alebo celú adresu HTTPS."
+          - label: Doplnkové tlačidlo
+            name: secondary
+            widget: object
+            fields:
+              - label: Text tlačidla
+                name: label
+                widget: string
+                pattern:
+                  - ^.{1,48}$
+                  - Najviac 48 znakov.
+              - label: Cieľ odkazu
+                name: target
+                widget: string
+                pattern:
+                  - ^.{1,250}$
+                  - Najviac 250 znakov.
+                hint: "Použite odkaz na sekciu, napríklad #contact alebo #pricing, alebo celú adresu HTTPS."
+      - name: statistics
+        label: Štatistiky
+        file: data/sections/statistics.json
+        format: json
+        fields:
+          - label: Nadpis
+            name: title
+            widget: string
+            pattern:
+              - ^.{1,90}$
+              - Najviac 90 znakov.
+          - label: Zobraziť
+            name: visible
+            widget: boolean
+            required: false
+            default: true
+            hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
+          - label: Štatistiky
+            name: items
+            widget: list
+            fields:
+              - label: ""
+                name: id
+                widget: stable-id
+                pattern:
+                  - ^[a-z][a-z0-9-]{1,39}$
+                  - Použite 2–40 malých písmen bez diakritiky, číslic alebo pomlčiek.
+              - label: Hodnota
+                name: value
+                widget: string
+                pattern:
+                  - ^.{1,24}$
+                  - Najviac 24 znakov.
+              - label: Čo hodnota znamená
+                name: label
+                widget: string
+                pattern:
+                  - ^.{1,70}$
+                  - Najviac 70 znakov.
+              - label: Zobraziť na úvodnej obrazovke
+                name: showInHero
+                widget: boolean
+                default: false
+                required: false
+                hint: Na úvodnej obrazovke sa zobrazia najviac tri vybrané štatistiky.
+              - label: Krátky popis na úvodnej obrazovke
+                name: heroLabel
+                widget: string
+                required: false
+                pattern:
+                  - ^.{1,32}$
+                  - Najviac 32 znakov.
+              - label: Zobraziť v prehľade o centre
+                name: showInOverview
+                widget: boolean
+                default: true
+                required: false
+              - label: Zobraziť
+                name: visible
+                widget: boolean
+                required: false
+                default: true
+                hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
+            hint: Položky presuňte ťahaním. Poradie v zozname je poradie zobrazenia.
+            summary: "{{fields.label}}"
+  - name: news
+    label: Aktuálne oznamy
+    description: Krátka správa alebo novinka na hlavnej stránke.
+    files:
       - name: oznam
-        label: 📢 Aktuálny oznam
+        label: Aktuálny oznam
         file: data/oznam.json
         format: json
         fields:
@@ -88,6 +262,7 @@ collections:
             widget: image
             required: false
             hint: Voliteľné — ak nevyplníte, zobrazí sa predvolené pozadie FreshFit. Odporúčame .webp, šírka min. 1200px.
+            choose_url: false
           - label: Alternatívny text obrázka
             name: alt
             widget: string
@@ -118,11 +293,513 @@ collections:
               - label: Vpravo
                 value: right
             hint: Určuje viditeľnú časť pri orezaní fotografie.
+          - label: Krátka novinka s odkazom na solárium
+            name: linkToSolarium
+            widget: boolean
+            required: false
+            default: false
+            hint: Pri zapnutí sa zobrazí krátka novinka s odkazom na Solárium. Fotografia sa použije v celej sekcii solária.
+  - name: marquee
+    label: Informačný pruh
+    files:
+      - name: main
+        label: Texty a zobrazenie pruhu
+        file: data/marquee.json
+        format: json
+        fields:
+          - name: marquee1
+            label: Horný pás
+            label_singular: Fráza
+            widget: list
+            required: false
+            hint: Zadajte jednotlivé krátke heslá. Prázdny zoznam daný pás skryje.
+          - name: marquee2
+            label: Pás pod oznamami
+            label_singular: Fráza
+            widget: list
+            required: false
+            hint: Zadajte jednotlivé krátke heslá. Prázdny zoznam daný pás skryje.
+          - label: Zobraziť
+            name: visible
+            widget: boolean
+            required: false
+            default: true
+            hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
+    description: Krátke informácie, ktoré sa posúvajú medzi sekciami.
+  - name: about
+    label: O fitness centre
+    description: Predstavenie centra a informácie pre prvú návštevu.
+    files:
+      - name: fitness
+        label: Predstavenie centra
+        file: data/sections/fitness.json
+        format: json
+        fields:
+          - label: Nadpis
+            name: title
+            widget: string
+            pattern:
+              - ^.{1,90}$
+              - Najviac 90 znakov.
+          - label: Úvodný text
+            name: lead
+            widget: text
+            pattern:
+              - ^[\s\S]{1,450}$
+              - Najviac 450 znakov.
+            required: false
+          - label: Zobraziť
+            name: visible
+            widget: boolean
+            required: false
+            default: true
+            hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
+          - label: Krátke uvedenie
+            name: intro
+            widget: text
+            pattern:
+              - ^[\s\S]{1,450}$
+              - Najviac 450 znakov.
+          - label: Pôvodný podpis migrácie
+            name: legacyHeroDigest
+            widget: hidden
+      - name: first-visit
+        label: Prvá návšteva
+        file: data/sections/first-visit.json
+        format: json
+        fields:
+          - label: Nadpis
+            name: title
+            widget: string
+            pattern:
+              - ^.{1,90}$
+              - Najviac 90 znakov.
+          - label: Úvodný text
+            name: lead
+            widget: text
+            pattern:
+              - ^[\s\S]{1,450}$
+              - Najviac 450 znakov.
+            required: false
+          - label: Zobraziť
+            name: visible
+            widget: boolean
+            required: false
+            default: true
+            hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
+          - label: Tlačidlo
+            name: cta
+            widget: object
+            fields:
+              - label: Text tlačidla
+                name: label
+                widget: string
+                pattern:
+                  - ^.{1,48}$
+                  - Najviac 48 znakov.
+              - label: Cieľ odkazu
+                name: target
+                widget: string
+                pattern:
+                  - ^.{1,250}$
+                  - Najviac 250 znakov.
+                hint: "Použite odkaz na sekciu, napríklad #contact alebo #pricing, alebo celú adresu HTTPS."
+  - name: training-zones
+    label: Tréningové zóny
+    description: Obsah o silovej zóne, kardiu a atmosfére v centre.
+    files:
+      - name: zones
+        label: Tréningové zóny
+        file: data/sections/fitness-zones.json
+        format: json
+        fields:
+          - label: Zóny
+            name: zones
+            widget: list
+            fields:
+              - label: ""
+                name: id
+                widget: stable-id
+                pattern:
+                  - ^[a-z][a-z0-9-]{1,39}$
+                  - Použite 2–40 malých písmen bez diakritiky, číslic alebo pomlčiek.
+              - label: Názov
+                name: title
+                widget: string
+                pattern:
+                  - ^.{1,90}$
+                  - Najviac 90 znakov.
+              - label: Popis
+                name: text
+                widget: text
+                pattern:
+                  - ^[\s\S]{1,1100}$
+                  - Najviac 1100 znakov.
+              - label: Fotografia
+                name: photo
+                widget: object
+                required: false
+                fields:
+                  - label: Fotografia
+                    name: src
+                    widget: image
+                    hint: Nahrajte vlastný lokálny súbor. Externé URL sa nepoužívajú.
+                    choose_url: false
+                  - label: Alternatívny text
+                    name: alt
+                    widget: string
+                    pattern:
+                      - ^.{1,150}$
+                      - Najviac 150 znakov.
+                    hint: Stručne opíšte, čo fotografia zobrazuje.
+                  - label: Popis fotografie
+                    name: caption
+                    widget: text
+                    pattern:
+                      - ^[\s\S]{1,250}$
+                      - Najviac 250 znakov.
+                    required: false
+                  - label: Poloha výrezu
+                    name: crop
+                    widget: select
+                    required: false
+                    options:
+                      - label: Stred
+                        value: center
+                      - label: Hore
+                        value: top
+                      - label: Dole
+                        value: bottom
+                      - label: Vľavo
+                        value: left
+                      - label: Vpravo
+                        value: right
+                    hint: Určuje viditeľnú časť pri orezaní fotografie.
+              - label: Zobraziť
+                name: visible
+                widget: boolean
+                required: false
+                default: true
+                hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
+            hint: Položky presuňte ťahaním. Poradie v zozname je poradie zobrazenia.
+            summary: "{{fields.title}}"
+  - name: equipment
+    label: Vybavenie a stroje
+    description: Prvá viditeľná položka má najväčší priestor. Pri dočasnom zábere doplňte označenie do popisu fotografie.
+    files:
+      - name: equipment
+        label: Vybavenie a fotografie
+        file: data/sections/equipment.json
+        format: json
+        fields:
+          - label: Nadpis
+            name: title
+            widget: string
+            pattern:
+              - ^.{1,90}$
+              - Najviac 90 znakov.
+          - label: Úvodný text
+            name: lead
+            widget: text
+            pattern:
+              - ^[\s\S]{1,450}$
+              - Najviac 450 znakov.
+            required: false
+          - label: Zobraziť
+            name: visible
+            widget: boolean
+            required: false
+            default: true
+            hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
+          - label: Vybavenie
+            name: items
+            widget: list
+            fields:
+              - label: ""
+                name: id
+                widget: stable-id
+                pattern:
+                  - ^[a-z][a-z0-9-]{1,39}$
+                  - Použite 2–40 malých písmen bez diakritiky, číslic alebo pomlčiek.
+              - label: Názov
+                name: title
+                widget: string
+                pattern:
+                  - ^.{1,90}$
+                  - Najviac 90 znakov.
+              - label: Popis
+                name: text
+                widget: text
+                pattern:
+                  - ^[\s\S]{1,1100}$
+                  - Najviac 1100 znakov.
+              - label: Fotografia
+                name: photo
+                widget: object
+                required: false
+                fields:
+                  - label: Fotografia
+                    name: src
+                    widget: image
+                    hint: Nahrajte vlastný lokálny súbor. Externé URL sa nepoužívajú.
+                    choose_url: false
+                  - label: Alternatívny text
+                    name: alt
+                    widget: string
+                    pattern:
+                      - ^.{1,150}$
+                      - Najviac 150 znakov.
+                    hint: Stručne opíšte, čo fotografia zobrazuje.
+                  - label: Popis fotografie
+                    name: caption
+                    widget: text
+                    pattern:
+                      - ^[\s\S]{1,250}$
+                      - Najviac 250 znakov.
+                    required: false
+                  - label: Poloha výrezu
+                    name: crop
+                    widget: select
+                    required: false
+                    options:
+                      - label: Stred
+                        value: center
+                      - label: Hore
+                        value: top
+                      - label: Dole
+                        value: bottom
+                      - label: Vľavo
+                        value: left
+                      - label: Vpravo
+                        value: right
+                    hint: Určuje viditeľnú časť pri orezaní fotografie.
+              - label: Zobraziť
+                name: visible
+                widget: boolean
+                required: false
+                default: true
+                hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
+              - label: Kategória
+                name: category
+                widget: select
+                options:
+                  - label: Silové
+                    value: silove
+                  - label: Kardio
+                    value: kardio
+                  - label: Špecializované
+                    value: specialne
+            hint: Položky presuňte ťahaním. Poradie v zozname je poradie zobrazenia.
+            summary: "{{fields.title}}"
+  - name: services
+    label: Služby
+    description: Tréningové a doplnkové služby.
+    files:
+      - name: services
+        label: Prehľad služieb
+        file: data/sections/services.json
+        format: json
+        fields:
+          - label: Nadpis
+            name: title
+            widget: string
+            pattern:
+              - ^.{1,90}$
+              - Najviac 90 znakov.
+          - label: Úvodný text
+            name: lead
+            widget: text
+            pattern:
+              - ^[\s\S]{1,450}$
+              - Najviac 450 znakov.
+            required: false
+          - label: Zobraziť
+            name: visible
+            widget: boolean
+            required: false
+            default: true
+            hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
+          - label: Služby
+            name: items
+            widget: list
+            fields:
+              - label: ""
+                name: id
+                widget: stable-id
+                pattern:
+                  - ^[a-z][a-z0-9-]{1,39}$
+                  - Použite 2–40 malých písmen bez diakritiky, číslic alebo pomlčiek.
+              - label: Názov
+                name: title
+                widget: string
+                pattern:
+                  - ^.{1,90}$
+                  - Najviac 90 znakov.
+              - label: Popis
+                name: text
+                widget: text
+                pattern:
+                  - ^[\s\S]{1,1100}$
+                  - Najviac 1100 znakov.
+              - label: Fotografia
+                name: photo
+                widget: object
+                required: false
+                fields:
+                  - label: Fotografia
+                    name: src
+                    widget: image
+                    hint: Nahrajte vlastný lokálny súbor. Externé URL sa nepoužívajú.
+                    choose_url: false
+                  - label: Alternatívny text
+                    name: alt
+                    widget: string
+                    pattern:
+                      - ^.{1,150}$
+                      - Najviac 150 znakov.
+                    hint: Stručne opíšte, čo fotografia zobrazuje.
+                  - label: Popis fotografie
+                    name: caption
+                    widget: text
+                    pattern:
+                      - ^[\s\S]{1,250}$
+                      - Najviac 250 znakov.
+                    required: false
+                  - label: Poloha výrezu
+                    name: crop
+                    widget: select
+                    required: false
+                    options:
+                      - label: Stred
+                        value: center
+                      - label: Hore
+                        value: top
+                      - label: Dole
+                        value: bottom
+                      - label: Vľavo
+                        value: left
+                      - label: Vpravo
+                        value: right
+                    hint: Určuje viditeľnú časť pri orezaní fotografie.
+              - label: Zobraziť
+                name: visible
+                widget: boolean
+                required: false
+                default: true
+                hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
+            hint: Položky presuňte ťahaním. Poradie v zozname je poradie zobrazenia.
+            summary: "{{fields.title}}"
+  - name: solarium
+    label: Solárium
+    description: Jedna hlavná fotografia a cena priamo z cenníka.
+    files:
+      - name: solarium
+        label: Fotografia, text a cena
+        file: data/sections/solarium.json
+        format: json
+        fields:
+          - label: Nadpis
+            name: title
+            widget: string
+            pattern:
+              - ^.{1,90}$
+              - Najviac 90 znakov.
+          - label: Úvodný text
+            name: lead
+            widget: text
+            pattern:
+              - ^[\s\S]{1,450}$
+              - Najviac 450 znakov.
+            required: false
+          - label: Zobraziť
+            name: visible
+            widget: boolean
+            required: false
+            default: true
+            hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
+          - label: Prevádzkové informácie
+            name: operations
+            widget: text
+            pattern:
+              - ^[\s\S]{1,450}$
+              - Najviac 450 znakov.
+            required: false
+          - label: Hlavná fotografia solária
+            name: photo
+            widget: object
+            fields:
+              - label: Fotografia
+                name: src
+                widget: image
+                hint: Nahrajte vlastný lokálny súbor. Externé URL sa nepoužívajú.
+                choose_url: false
+              - label: Alternatívny text
+                name: alt
+                widget: string
+                pattern:
+                  - ^.{1,150}$
+                  - Najviac 150 znakov.
+                hint: Stručne opíšte, čo fotografia zobrazuje.
+              - label: Popis fotografie
+                name: caption
+                widget: text
+                pattern:
+                  - ^[\s\S]{1,250}$
+                  - Najviac 250 znakov.
+                required: false
+              - label: Poloha výrezu
+                name: crop
+                widget: select
+                required: false
+                options:
+                  - label: Stred
+                    value: center
+                  - label: Hore
+                    value: top
+                  - label: Dole
+                    value: bottom
+                  - label: Vľavo
+                    value: left
+                  - label: Vpravo
+                    value: right
+                hint: Určuje viditeľnú časť pri orezaní fotografie.
+            hint: Vyberte jeden autentický záber zapnutého solária.
+          - label: Položka z cenníka
+            name: priceId
+            widget: relation
+            required: true
+            hint: Vyhľadajte a vyberte položku podľa názvu. Aktuálna suma sa preberie z cenníka.
+            collection: pricing
+            file: plans
+            value_field: plans.*.id
+            search_fields:
+              - plans.*.name
+              - plans.*.description
+            display_fields:
+              - plans.*.name
+              - plans.*.description
+          - label: Tlačidlo
+            name: cta
+            widget: object
+            fields:
+              - label: Text tlačidla
+                name: label
+                widget: string
+                pattern:
+                  - ^.{1,48}$
+                  - Najviac 48 znakov.
+              - label: Cieľ odkazu
+                name: target
+                widget: string
+                pattern:
+                  - ^.{1,250}$
+                  - Najviac 250 znakov.
+                hint: "Použite odkaz na sekciu, napríklad #contact alebo #pricing, alebo celú adresu HTTPS."
   - name: pricing
-    label: 💰 Cenník
+    label: Cenník
     files:
       - name: plans
-        label: Permanentky
+        label: Ceny a permanentky
         file: data/pricing.json
         format: json
         fields:
@@ -130,13 +807,12 @@ collections:
             label: Permanentky
             widget: list
             fields:
-              - label: Identifikátor
+              - label: ""
                 name: id
-                widget: string
+                widget: stable-id
                 pattern:
                   - ^[a-z][a-z0-9-]{1,39}$
                   - Použite 2–40 malých písmen bez diakritiky, číslic alebo pomlčiek.
-                hint: Použite jedinečný názov bez medzier. Po uložení ho nemeňte.
               - label: Kategória
                 name: category
                 widget: select
@@ -176,11 +852,41 @@ collections:
                 required: false
                 default: true
                 hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
+            summary: "{{fields.name}}"
+      - name: pricing
+        label: Úvod a podmienky
+        file: data/sections/pricing.json
+        format: json
+        fields:
+          - label: Nadpis
+            name: title
+            widget: string
+            pattern:
+              - ^.{1,90}$
+              - Najviac 90 znakov.
+          - label: Úvodný text
+            name: lead
+            widget: text
+            pattern:
+              - ^[\s\S]{1,450}$
+              - Najviac 450 znakov.
+            required: false
+          - label: Poznámky a podmienky
+            name: notes
+            widget: list
+            field:
+              label: Poznámka
+              name: note
+              widget: text
+              pattern:
+                - ^[\s\S]{1,350}$
+                - Najviac 350 znakov.
+    description: Upravte položky cenníka a ich poradie. Sumu môžete zapísať napríklad ako 5,50.
   - name: poukazky
-    label: 🎁 Darčekové poukážky
+    label: Darčekové poukážky
     files:
       - name: main
-        label: Poukážky
+        label: Poukážky a prepojené ceny
         file: data/poukazky.json
         format: json
         fields:
@@ -189,14 +895,20 @@ collections:
             label_singular: Poukážka
             widget: list
             fields:
-              - label: Identifikátor z cenníka
+              - label: Položka z cenníka
                 name: priceId
-                widget: string
-                pattern:
-                  - ^.{1,40}$
-                  - Najviac 40 znakov.
+                widget: relation
                 required: true
-                hint: Skopírujte identifikátor existujúcej ceny z Cenníka. Suma sa načíta automaticky.
+                hint: Vyhľadajte a vyberte položku podľa názvu. Aktuálna suma sa preberie z cenníka.
+                collection: pricing
+                file: plans
+                value_field: plans.*.id
+                search_fields:
+                  - plans.*.name
+                  - plans.*.description
+                display_fields:
+                  - plans.*.name
+                  - plans.*.description
               - label: Čo to je
                 name: benefit
                 widget: string
@@ -224,6 +936,7 @@ collections:
                     name: src
                     widget: image
                     hint: Nahrajte vlastný lokálny súbor. Externé URL sa nepoužívajú.
+                    choose_url: false
                   - label: Alternatívny text
                     name: alt
                     widget: string
@@ -254,11 +967,60 @@ collections:
                       - label: Vpravo
                         value: right
                     hint: Určuje viditeľnú časť pri orezaní fotografie.
+            summary: "{{fields.benefit}}"
+      - name: vouchers
+        label: Úvod a tlačidlo
+        file: data/sections/vouchers.json
+        format: json
+        fields:
+          - label: Nadpis
+            name: title
+            widget: string
+            pattern:
+              - ^.{1,90}$
+              - Najviac 90 znakov.
+          - label: Úvodný text
+            name: lead
+            widget: text
+            pattern:
+              - ^[\s\S]{1,450}$
+              - Najviac 450 znakov.
+            required: false
+          - label: Zobraziť
+            name: visible
+            widget: boolean
+            required: false
+            default: true
+            hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
+          - label: Tlačidlo
+            name: cta
+            widget: object
+            fields:
+              - label: Text tlačidla
+                name: label
+                widget: string
+                pattern:
+                  - ^.{1,48}$
+                  - Najviac 48 znakov.
+              - label: Cieľ odkazu
+                name: target
+                widget: string
+                pattern:
+                  - ^.{1,250}$
+                  - Najviac 250 znakov.
+                hint: "Použite odkaz na sekciu, napríklad #contact alebo #pricing, alebo celú adresu HTTPS."
+          - label: Poznámka pod tlačidlom
+            name: note
+            widget: text
+            pattern:
+              - ^[\s\S]{1,250}$
+              - Najviac 250 znakov.
+            required: false
   - name: treneri
-    label: 🏋️ Tréneri
+    label: Tréneri
     files:
       - name: main
-        label: Tréneri
+        label: Zoznam trénerov
         file: data/treneri.json
         format: json
         fields:
@@ -277,6 +1039,7 @@ collections:
               - label: Foto
                 name: foto
                 widget: image
+                choose_url: false
               - label: Popis
                 name: popis
                 widget: text
@@ -327,782 +1090,9 @@ collections:
                   - label: Vpravo
                     value: right
                 hint: Určuje viditeľnú časť pri orezaní fotografie.
-  - name: marquee
-    label: 🏃 Bežiaci pás (marquee)
-    files:
-      - name: main
-        label: Bežiaci pás (marquee)
-        file: data/marquee.json
-        format: json
-        fields:
-          - name: marquee1
-            label: Horný pás
-            label_singular: Fráza
-            widget: list
-            required: false
-            hint: Zadajte jednotlivé krátke heslá. Prázdny zoznam daný pás skryje.
-          - name: marquee2
-            label: Pás pod oznamami
-            label_singular: Fráza
-            widget: list
-            required: false
-            hint: Zadajte jednotlivé krátke heslá. Prázdny zoznam daný pás skryje.
-          - label: Zobraziť
-            name: visible
-            widget: boolean
-            required: false
-            default: true
-            hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
-  - name: gallery
-    label: 🖼️ Galéria – Albumy
-    folder: data/albums
-    format: json
-    create: true
-    slug: "{{slug}}"
-    identifier_field: title
-    fields:
-      - label: Názov albumu
-        name: title
-        widget: string
-      - label: Popis
-        name: description
-        widget: text
-        required: false
-      - label: Dátum
-        name: date
-        widget: datetime
-        format: YYYY-MM-DD
-        date_format: DD.MM.YYYY
-        time_format: false
-      - label: Titulná fotka
-        name: cover
-        widget: image
-        required: false
-      - name: photos
-        label: Fotky
-        widget: list
-        fields:
-          - label: Fotka
-            name: src
-            widget: image
-          - label: Popis (voliteľný)
-            name: caption
-            widget: string
-            required: false
-          - label: Alternatívny text fotografie
-            name: alt
-            widget: string
-            pattern:
-              - ^.{1,150}$
-              - Najviac 150 znakov.
-            required: false
-          - label: Poloha výrezu
-            name: crop
-            widget: select
-            required: false
-            options:
-              - label: Stred
-                value: center
-              - label: Hore
-                value: top
-              - label: Dole
-                value: bottom
-              - label: Vľavo
-                value: left
-              - label: Vpravo
-                value: right
-            hint: Určuje viditeľnú časť pri orezaní fotografie.
-      - label: Zobraziť
-        name: visible
-        widget: boolean
-        required: false
-        default: true
-        hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
-      - label: Alternatívny text titulnej fotografie
-        name: coverAlt
-        widget: string
-        pattern:
-          - ^.{1,150}$
-          - Najviac 150 znakov.
-        required: false
-  - name: sections
-    label: Obsah sekcií
-    files:
-      - name: navigation
-        label: Navigácia
-        file: data/sections/navigation.json
-        format: json
-        fields:
-          - label: Odkazy navigácie
-            name: items
-            widget: list
-            fields:
-              - label: Text odkazu
-                name: label
-                widget: string
-                pattern:
-                  - ^.{1,44}$
-                  - Najviac 44 znakov.
-              - label: Cieľ odkazu
-                name: target
-                widget: string
-                pattern:
-                  - ^.{1,250}$
-                  - Najviac 250 znakov.
-                hint: "Použite existujúcu sekciu, napríklad #contact, alebo trasu /galeria."
-            hint: Položky presuňte ťahaním. Poradie v zozname je poradie zobrazenia.
-          - label: Tlačidlo
-            name: cta
-            widget: object
-            fields:
-              - label: Text tlačidla
-                name: label
-                widget: string
-                pattern:
-                  - ^.{1,48}$
-                  - Najviac 48 znakov.
-              - label: Cieľ odkazu
-                name: target
-                widget: string
-                pattern:
-                  - ^.{1,250}$
-                  - Najviac 250 znakov.
-                hint: "Použite napr. #kontakt nahradené existujúcim cieľom #contact, #pricing alebo /galeria. Povolené je aj potvrdené HTTPS URL."
-      - name: hero
-        label: Hero · fotografia a tlačidlá
-        file: data/sections/hero.json
-        format: json
-        fields:
-          - label: Hlavná fotografia
-            name: photo
-            widget: object
-            required: true
-            fields:
-              - label: Fotografia
-                name: src
-                widget: image
-                hint: Nahrajte vlastný lokálny súbor. Externé URL sa nepoužívajú.
-              - label: Alternatívny text
-                name: alt
-                widget: string
-                pattern:
-                  - ^.{1,150}$
-                  - Najviac 150 znakov.
-                hint: Stručne opíšte, čo fotografia zobrazuje.
-              - label: Popis fotografie
-                name: caption
-                widget: text
-                pattern:
-                  - ^[\s\S]{1,250}$
-                  - Najviac 250 znakov.
-                required: false
-              - label: Poloha výrezu
-                name: crop
-                widget: select
-                required: false
-                options:
-                  - label: Stred
-                    value: center
-                  - label: Hore
-                    value: top
-                  - label: Dole
-                    value: bottom
-                  - label: Vľavo
-                    value: left
-                  - label: Vpravo
-                    value: right
-                hint: Určuje viditeľnú časť pri orezaní fotografie.
-          - label: Mobilný výrez
-            name: mobilePhoto
-            widget: object
-            required: false
-            fields:
-              - label: Fotografia
-                name: src
-                widget: image
-                hint: Nahrajte vlastný lokálny súbor. Externé URL sa nepoužívajú.
-              - label: Alternatívny text
-                name: alt
-                widget: string
-                pattern:
-                  - ^.{1,150}$
-                  - Najviac 150 znakov.
-                hint: Stručne opíšte, čo fotografia zobrazuje.
-              - label: Popis fotografie
-                name: caption
-                widget: text
-                pattern:
-                  - ^[\s\S]{1,250}$
-                  - Najviac 250 znakov.
-                required: false
-              - label: Poloha výrezu
-                name: crop
-                widget: select
-                required: false
-                options:
-                  - label: Stred
-                    value: center
-                  - label: Hore
-                    value: top
-                  - label: Dole
-                    value: bottom
-                  - label: Vľavo
-                    value: left
-                  - label: Vpravo
-                    value: right
-                hint: Určuje viditeľnú časť pri orezaní fotografie.
-          - label: Hlavné tlačidlo
-            name: primary
-            widget: object
-            fields:
-              - label: Text tlačidla
-                name: label
-                widget: string
-                pattern:
-                  - ^.{1,48}$
-                  - Najviac 48 znakov.
-              - label: Cieľ odkazu
-                name: target
-                widget: string
-                pattern:
-                  - ^.{1,250}$
-                  - Najviac 250 znakov.
-                hint: "Použite napr. #kontakt nahradené existujúcim cieľom #contact, #pricing alebo /galeria. Povolené je aj potvrdené HTTPS URL."
-          - label: Doplnkové tlačidlo
-            name: secondary
-            widget: object
-            fields:
-              - label: Text tlačidla
-                name: label
-                widget: string
-                pattern:
-                  - ^.{1,48}$
-                  - Najviac 48 znakov.
-              - label: Cieľ odkazu
-                name: target
-                widget: string
-                pattern:
-                  - ^.{1,250}$
-                  - Najviac 250 znakov.
-                hint: "Použite napr. #kontakt nahradené existujúcim cieľom #contact, #pricing alebo /galeria. Povolené je aj potvrdené HTTPS URL."
-      - name: statistics
-        label: Fresh Fit v číslach
-        file: data/sections/statistics.json
-        format: json
-        fields:
-          - label: Nadpis
-            name: title
-            widget: string
-            pattern:
-              - ^.{1,90}$
-              - Najviac 90 znakov.
-          - label: Zobraziť
-            name: visible
-            widget: boolean
-            required: false
-            default: true
-            hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
-          - label: Štatistiky
-            name: items
-            widget: list
-            fields:
-              - label: Identifikátor
-                name: id
-                widget: string
-                pattern:
-                  - ^[a-z][a-z0-9-]{1,39}$
-                  - Použite 2–40 malých písmen bez diakritiky, číslic alebo pomlčiek.
-                hint: Použite jedinečný názov bez medzier. Po uložení ho nemeňte.
-              - label: Hodnota
-                name: value
-                widget: string
-                pattern:
-                  - ^.{1,24}$
-                  - Najviac 24 znakov.
-              - label: Čo hodnota znamená
-                name: label
-                widget: string
-                pattern:
-                  - ^.{1,70}$
-                  - Najviac 70 znakov.
-              - label: Zobraziť
-                name: visible
-                widget: boolean
-                required: false
-                default: true
-                hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
-            hint: Položky presuňte ťahaním. Poradie v zozname je poradie zobrazenia.
-      - name: fitness
-        label: Fitness pre každého
-        file: data/sections/fitness.json
-        format: json
-        fields:
-          - label: Nadpis
-            name: title
-            widget: string
-            pattern:
-              - ^.{1,90}$
-              - Najviac 90 znakov.
-          - label: Úvodný text
-            name: lead
-            widget: text
-            pattern:
-              - ^[\s\S]{1,450}$
-              - Najviac 450 znakov.
-            required: false
-          - label: Zobraziť
-            name: visible
-            widget: boolean
-            required: false
-            default: true
-            hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
-          - label: Krátke uvedenie
-            name: intro
-            widget: text
-            pattern:
-              - ^[\s\S]{1,450}$
-              - Najviac 450 znakov.
-          - label: Zóny
-            name: zones
-            widget: list
-            fields:
-              - label: Identifikátor
-                name: id
-                widget: string
-                pattern:
-                  - ^[a-z][a-z0-9-]{1,39}$
-                  - Použite 2–40 malých písmen bez diakritiky, číslic alebo pomlčiek.
-                hint: Použite jedinečný názov bez medzier. Po uložení ho nemeňte.
-              - label: Názov
-                name: title
-                widget: string
-                pattern:
-                  - ^.{1,90}$
-                  - Najviac 90 znakov.
-              - label: Popis
-                name: text
-                widget: text
-                pattern:
-                  - ^[\s\S]{1,1100}$
-                  - Najviac 1100 znakov.
-              - label: Fotografia
-                name: photo
-                widget: object
-                required: false
-                fields:
-                  - label: Fotografia
-                    name: src
-                    widget: image
-                    hint: Nahrajte vlastný lokálny súbor. Externé URL sa nepoužívajú.
-                  - label: Alternatívny text
-                    name: alt
-                    widget: string
-                    pattern:
-                      - ^.{1,150}$
-                      - Najviac 150 znakov.
-                    hint: Stručne opíšte, čo fotografia zobrazuje.
-                  - label: Popis fotografie
-                    name: caption
-                    widget: text
-                    pattern:
-                      - ^[\s\S]{1,250}$
-                      - Najviac 250 znakov.
-                    required: false
-                  - label: Poloha výrezu
-                    name: crop
-                    widget: select
-                    required: false
-                    options:
-                      - label: Stred
-                        value: center
-                      - label: Hore
-                        value: top
-                      - label: Dole
-                        value: bottom
-                      - label: Vľavo
-                        value: left
-                      - label: Vpravo
-                        value: right
-                    hint: Určuje viditeľnú časť pri orezaní fotografie.
-              - label: Zobraziť
-                name: visible
-                widget: boolean
-                required: false
-                default: true
-                hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
-            hint: Položky presuňte ťahaním. Poradie v zozname je poradie zobrazenia.
-          - label: Pôvodný podpis migrácie
-            name: legacyHeroDigest
-            widget: hidden
-      - name: equipment
-        label: Výnimočné vybavenie
-        file: data/sections/equipment.json
-        format: json
-        fields:
-          - label: Nadpis
-            name: title
-            widget: string
-            pattern:
-              - ^.{1,90}$
-              - Najviac 90 znakov.
-          - label: Úvodný text
-            name: lead
-            widget: text
-            pattern:
-              - ^[\s\S]{1,450}$
-              - Najviac 450 znakov.
-            required: false
-          - label: Zobraziť
-            name: visible
-            widget: boolean
-            required: false
-            default: true
-            hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
-          - label: Vybavenie
-            name: items
-            widget: list
-            fields:
-              - label: Identifikátor
-                name: id
-                widget: string
-                pattern:
-                  - ^[a-z][a-z0-9-]{1,39}$
-                  - Použite 2–40 malých písmen bez diakritiky, číslic alebo pomlčiek.
-                hint: Použite jedinečný názov bez medzier. Po uložení ho nemeňte.
-              - label: Názov
-                name: title
-                widget: string
-                pattern:
-                  - ^.{1,90}$
-                  - Najviac 90 znakov.
-              - label: Popis
-                name: text
-                widget: text
-                pattern:
-                  - ^[\s\S]{1,1100}$
-                  - Najviac 1100 znakov.
-              - label: Fotografia
-                name: photo
-                widget: object
-                required: false
-                fields:
-                  - label: Fotografia
-                    name: src
-                    widget: image
-                    hint: Nahrajte vlastný lokálny súbor. Externé URL sa nepoužívajú.
-                  - label: Alternatívny text
-                    name: alt
-                    widget: string
-                    pattern:
-                      - ^.{1,150}$
-                      - Najviac 150 znakov.
-                    hint: Stručne opíšte, čo fotografia zobrazuje.
-                  - label: Popis fotografie
-                    name: caption
-                    widget: text
-                    pattern:
-                      - ^[\s\S]{1,250}$
-                      - Najviac 250 znakov.
-                    required: false
-                  - label: Poloha výrezu
-                    name: crop
-                    widget: select
-                    required: false
-                    options:
-                      - label: Stred
-                        value: center
-                      - label: Hore
-                        value: top
-                      - label: Dole
-                        value: bottom
-                      - label: Vľavo
-                        value: left
-                      - label: Vpravo
-                        value: right
-                    hint: Určuje viditeľnú časť pri orezaní fotografie.
-              - label: Zobraziť
-                name: visible
-                widget: boolean
-                required: false
-                default: true
-                hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
-              - label: Kategória
-                name: category
-                widget: select
-                options:
-                  - label: Silové
-                    value: silove
-                  - label: Kardio
-                    value: kardio
-                  - label: Špecializované
-                    value: specialne
-            hint: Položky presuňte ťahaním. Poradie v zozname je poradie zobrazenia.
-      - name: services
-        label: Skupinové cvičenia a služby
-        file: data/sections/services.json
-        format: json
-        fields:
-          - label: Nadpis
-            name: title
-            widget: string
-            pattern:
-              - ^.{1,90}$
-              - Najviac 90 znakov.
-          - label: Úvodný text
-            name: lead
-            widget: text
-            pattern:
-              - ^[\s\S]{1,450}$
-              - Najviac 450 znakov.
-            required: false
-          - label: Zobraziť
-            name: visible
-            widget: boolean
-            required: false
-            default: true
-            hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
-          - label: Služby
-            name: items
-            widget: list
-            fields:
-              - label: Identifikátor
-                name: id
-                widget: string
-                pattern:
-                  - ^[a-z][a-z0-9-]{1,39}$
-                  - Použite 2–40 malých písmen bez diakritiky, číslic alebo pomlčiek.
-                hint: Použite jedinečný názov bez medzier. Po uložení ho nemeňte.
-              - label: Názov
-                name: title
-                widget: string
-                pattern:
-                  - ^.{1,90}$
-                  - Najviac 90 znakov.
-              - label: Popis
-                name: text
-                widget: text
-                pattern:
-                  - ^[\s\S]{1,1100}$
-                  - Najviac 1100 znakov.
-              - label: Fotografia
-                name: photo
-                widget: object
-                required: false
-                fields:
-                  - label: Fotografia
-                    name: src
-                    widget: image
-                    hint: Nahrajte vlastný lokálny súbor. Externé URL sa nepoužívajú.
-                  - label: Alternatívny text
-                    name: alt
-                    widget: string
-                    pattern:
-                      - ^.{1,150}$
-                      - Najviac 150 znakov.
-                    hint: Stručne opíšte, čo fotografia zobrazuje.
-                  - label: Popis fotografie
-                    name: caption
-                    widget: text
-                    pattern:
-                      - ^[\s\S]{1,250}$
-                      - Najviac 250 znakov.
-                    required: false
-                  - label: Poloha výrezu
-                    name: crop
-                    widget: select
-                    required: false
-                    options:
-                      - label: Stred
-                        value: center
-                      - label: Hore
-                        value: top
-                      - label: Dole
-                        value: bottom
-                      - label: Vľavo
-                        value: left
-                      - label: Vpravo
-                        value: right
-                    hint: Určuje viditeľnú časť pri orezaní fotografie.
-              - label: Zobraziť
-                name: visible
-                widget: boolean
-                required: false
-                default: true
-                hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
-            hint: Položky presuňte ťahaním. Poradie v zozname je poradie zobrazenia.
-      - name: solarium
-        label: Solárium
-        file: data/sections/solarium.json
-        format: json
-        fields:
-          - label: Nadpis
-            name: title
-            widget: string
-            pattern:
-              - ^.{1,90}$
-              - Najviac 90 znakov.
-          - label: Úvodný text
-            name: lead
-            widget: text
-            pattern:
-              - ^[\s\S]{1,450}$
-              - Najviac 450 znakov.
-            required: false
-          - label: Zobraziť
-            name: visible
-            widget: boolean
-            required: false
-            default: true
-            hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
-          - label: Prevádzkové informácie
-            name: operations
-            widget: text
-            pattern:
-              - ^[\s\S]{1,450}$
-              - Najviac 450 znakov.
-            required: false
-          - label: Fotografie
-            name: photos
-            widget: list
-            fields:
-              - label: Fotografia
-                name: src
-                widget: image
-                hint: Nahrajte vlastný lokálny súbor. Externé URL sa nepoužívajú.
-              - label: Alternatívny text
-                name: alt
-                widget: string
-                pattern:
-                  - ^.{1,150}$
-                  - Najviac 150 znakov.
-                hint: Stručne opíšte, čo fotografia zobrazuje.
-              - label: Popis fotografie
-                name: caption
-                widget: text
-                pattern:
-                  - ^[\s\S]{1,250}$
-                  - Najviac 250 znakov.
-                required: false
-              - label: Poloha výrezu
-                name: crop
-                widget: select
-                required: false
-                options:
-                  - label: Stred
-                    value: center
-                  - label: Hore
-                    value: top
-                  - label: Dole
-                    value: bottom
-                  - label: Vľavo
-                    value: left
-                  - label: Vpravo
-                    value: right
-                hint: Určuje viditeľnú časť pri orezaní fotografie.
-            hint: Položky presuňte ťahaním. Poradie v zozname je poradie zobrazenia.
-          - label: Identifikátor z cenníka
-            name: priceId
-            widget: string
-            pattern:
-              - ^.{1,40}$
-              - Najviac 40 znakov.
-            required: true
-            hint: Skopírujte identifikátor existujúcej ceny z Cenníka. Suma sa načíta automaticky.
-          - label: Tlačidlo
-            name: cta
-            widget: object
-            fields:
-              - label: Text tlačidla
-                name: label
-                widget: string
-                pattern:
-                  - ^.{1,48}$
-                  - Najviac 48 znakov.
-              - label: Cieľ odkazu
-                name: target
-                widget: string
-                pattern:
-                  - ^.{1,250}$
-                  - Najviac 250 znakov.
-                hint: "Použite napr. #kontakt nahradené existujúcim cieľom #contact, #pricing alebo /galeria. Povolené je aj potvrdené HTTPS URL."
-      - name: pricing
-        label: Cenník · nadpis a podmienky
-        file: data/sections/pricing.json
-        format: json
-        fields:
-          - label: Nadpis
-            name: title
-            widget: string
-            pattern:
-              - ^.{1,90}$
-              - Najviac 90 znakov.
-          - label: Úvodný text
-            name: lead
-            widget: text
-            pattern:
-              - ^[\s\S]{1,450}$
-              - Najviac 450 znakov.
-            required: false
-          - label: Poznámky a podmienky
-            name: notes
-            widget: list
-            field:
-              label: Poznámka
-              name: note
-              widget: text
-              pattern:
-                - ^[\s\S]{1,350}$
-                - Najviac 350 znakov.
-      - name: vouchers
-        label: Darčekové poukážky · úvod
-        file: data/sections/vouchers.json
-        format: json
-        fields:
-          - label: Nadpis
-            name: title
-            widget: string
-            pattern:
-              - ^.{1,90}$
-              - Najviac 90 znakov.
-          - label: Úvodný text
-            name: lead
-            widget: text
-            pattern:
-              - ^[\s\S]{1,450}$
-              - Najviac 450 znakov.
-            required: false
-          - label: Zobraziť
-            name: visible
-            widget: boolean
-            required: false
-            default: true
-            hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
-          - label: Tlačidlo
-            name: cta
-            widget: object
-            fields:
-              - label: Text tlačidla
-                name: label
-                widget: string
-                pattern:
-                  - ^.{1,48}$
-                  - Najviac 48 znakov.
-              - label: Cieľ odkazu
-                name: target
-                widget: string
-                pattern:
-                  - ^.{1,250}$
-                  - Najviac 250 znakov.
-                hint: "Použite napr. #kontakt nahradené existujúcim cieľom #contact, #pricing alebo /galeria. Povolené je aj potvrdené HTTPS URL."
-          - label: Poznámka pod tlačidlom
-            name: note
-            widget: text
-            pattern:
-              - ^[\s\S]{1,250}$
-              - Najviac 250 znakov.
-            required: false
+            summary: "{{fields.meno}}"
       - name: trainers
-        label: Tréneri · úvod
+        label: Úvod sekcie
         file: data/sections/trainers.json
         format: json
         fields:
@@ -1125,8 +1115,12 @@ collections:
             required: false
             default: true
             hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
+  - name: photo-gallery
+    label: Fotogaléria
+    description: Zábery priestorov na domovskej stránke a úvod galérie.
+    files:
       - name: gallery
-        label: Priestory a galéria
+        label: Úvod a fotografie priestorov
         file: data/sections/gallery.json
         format: json
         fields:
@@ -1169,6 +1163,7 @@ collections:
                 name: src
                 widget: image
                 hint: Nahrajte vlastný lokálny súbor. Externé URL sa nepoužívajú.
+                choose_url: false
               - label: Alternatívny text
                 name: alt
                 widget: string
@@ -1200,49 +1195,89 @@ collections:
                     value: right
                 hint: Určuje viditeľnú časť pri orezaní fotografie.
             hint: Položky presuňte ťahaním. Poradie v zozname je poradie zobrazenia.
-      - name: first-visit
-        label: Prvýkrát u nás
-        file: data/sections/first-visit.json
-        format: json
+            summary: "{{fields.alt}}"
+  - name: gallery
+    label: Fotoalbumy
+    folder: data/albums
+    format: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    fields:
+      - label: Názov albumu
+        name: title
+        widget: string
+      - label: Popis
+        name: description
+        widget: text
+        required: false
+      - label: Dátum
+        name: date
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: DD.MM.YYYY
+        time_format: false
+      - label: Titulná fotka
+        name: cover
+        widget: image
+        required: false
+        choose_url: false
+      - name: photos
+        label: Fotky
+        widget: list
         fields:
-          - label: Nadpis
-            name: title
+          - label: Fotka
+            name: src
+            widget: image
+            choose_url: false
+          - label: Popis (voliteľný)
+            name: caption
+            widget: string
+            required: false
+          - label: Alternatívny text fotografie
+            name: alt
             widget: string
             pattern:
-              - ^.{1,90}$
-              - Najviac 90 znakov.
-          - label: Úvodný text
-            name: lead
-            widget: text
-            pattern:
-              - ^[\s\S]{1,450}$
-              - Najviac 450 znakov.
+              - ^.{1,150}$
+              - Najviac 150 znakov.
             required: false
-          - label: Zobraziť
-            name: visible
-            widget: boolean
+          - label: Poloha výrezu
+            name: crop
+            widget: select
             required: false
-            default: true
-            hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
-          - label: Tlačidlo
-            name: cta
-            widget: object
-            fields:
-              - label: Text tlačidla
-                name: label
-                widget: string
-                pattern:
-                  - ^.{1,48}$
-                  - Najviac 48 znakov.
-              - label: Cieľ odkazu
-                name: target
-                widget: string
-                pattern:
-                  - ^.{1,250}$
-                  - Najviac 250 znakov.
-                hint: "Použite napr. #kontakt nahradené existujúcim cieľom #contact, #pricing alebo /galeria. Povolené je aj potvrdené HTTPS URL."
+            options:
+              - label: Stred
+                value: center
+              - label: Hore
+                value: top
+              - label: Dole
+                value: bottom
+              - label: Vľavo
+                value: left
+              - label: Vpravo
+                value: right
+            hint: Určuje viditeľnú časť pri orezaní fotografie.
+        summary: "{{fields.alt}}"
+      - label: Zobraziť
+        name: visible
+        widget: boolean
+        required: false
+        default: true
+        hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
+      - label: Alternatívny text titulnej fotografie
+        name: coverAlt
+        widget: string
+        pattern:
+          - ^.{1,150}$
+          - Najviac 150 znakov.
+        required: false
+    label_singular: Fotoalbum
+  - name: faq
+    label: Časté otázky
+    description: Otázky, odpovede a prípadné prepojenia na cenník.
+    files:
       - name: faq
-        label: Najčastejšie otázky
+        label: Otázky a odpovede
         file: data/sections/faq.json
         format: json
         fields:
@@ -1269,13 +1304,12 @@ collections:
             name: items
             widget: list
             fields:
-              - label: Identifikátor
+              - label: ""
                 name: id
-                widget: string
+                widget: stable-id
                 pattern:
                   - ^[a-z][a-z0-9-]{1,39}$
                   - Použite 2–40 malých písmen bez diakritiky, číslic alebo pomlčiek.
-                hint: Použite jedinečný názov bez medzier. Po uložení ho nemeňte.
               - label: Otázka
                 name: question
                 widget: string
@@ -1288,14 +1322,20 @@ collections:
                 pattern:
                   - ^[\s\S]{1,900}$
                   - Najviac 900 znakov.
-              - label: Identifikátor z cenníka
+              - label: Položka z cenníka
                 name: priceId
-                widget: string
-                pattern:
-                  - ^.{1,40}$
-                  - Najviac 40 znakov.
+                widget: relation
                 required: false
-                hint: Skopírujte identifikátor existujúcej ceny z Cenníka. Suma sa načíta automaticky.
+                hint: Vyhľadajte a vyberte položku podľa názvu. Aktuálna suma sa preberie z cenníka.
+                collection: pricing
+                file: plans
+                value_field: plans.*.id
+                search_fields:
+                  - plans.*.name
+                  - plans.*.description
+                display_fields:
+                  - plans.*.name
+                  - plans.*.description
               - label: Zobraziť
                 name: visible
                 widget: boolean
@@ -1303,8 +1343,57 @@ collections:
                 default: true
                 hint: Vypnutie skryje obsah na webe. Údaje ostanú uložené.
             hint: Položky presuňte ťahaním. Poradie v zozname je poradie zobrazenia.
+            summary: "{{fields.question}}"
+  - name: contact
+    label: Kontakt a otváracie hodiny
+    description: Adresa, telefón, e-mail, hodiny a text pri mape.
+    files:
+      - name: main
+        label: Kontaktné údaje a hodiny
+        file: data/settings.json
+        format: json
+        fields:
+          - label: Hero – 1. riadok
+            name: hero_line1
+            widget: hidden
+            required: false
+          - label: Hero – 2. riadok (zelený)
+            name: hero_line2
+            widget: hidden
+            required: false
+          - label: Hero – podnadpis
+            name: hero_subtitle
+            widget: hidden
+            required: false
+          - label: Hodiny Po–Pia
+            name: hours_weekday
+            widget: string
+            hint: "Zachovajte dva časy HH:MM, napr. Po–Pia: 07:00 – 20:00."
+          - label: Hodiny So–Ne
+            name: hours_weekend
+            widget: string
+            hint: "Zachovajte dva časy HH:MM, napr. Po–Pia: 07:00 – 20:00."
+          - label: Telefón
+            name: phone
+            widget: string
+          - label: Email
+            name: email
+            widget: string
+          - label: Adresa
+            name: address
+            widget: string
+            hint: Ulica a číslo, PSČ a mesto. Napr. A. Mišúta 23, 971 01 Prievidza.
+          - label: Pôvodný mapový odkaz
+            name: maps_url
+            widget: hidden
+            required: false
+          - label: Verzia dát
+            name: contentVersion
+            widget: hidden
+            required: false
+            default: 1
       - name: contact
-        label: Kontakt · názov a úvod
+        label: Úvod a odkaz na navigáciu
         file: data/sections/contact.json
         format: json
         fields:
@@ -1333,6 +1422,51 @@ collections:
             pattern:
               - ^.{1,60}$
               - Najviac 60 znakov.
+  - name: website
+    label: Nastavenia webu
+    description: Navigácia, pätička a odkazy na sociálne siete.
+    files:
+      - name: navigation
+        label: Hlavná ponuka
+        file: data/sections/navigation.json
+        format: json
+        fields:
+          - label: Odkazy navigácie
+            name: items
+            widget: list
+            fields:
+              - label: Text odkazu
+                name: label
+                widget: string
+                pattern:
+                  - ^.{1,44}$
+                  - Najviac 44 znakov.
+              - label: Cieľ odkazu
+                name: target
+                widget: string
+                pattern:
+                  - ^.{1,250}$
+                  - Najviac 250 znakov.
+                hint: "Použite odkaz na sekciu, napríklad #contact alebo #pricing, alebo celú adresu HTTPS."
+            hint: Položky presuňte ťahaním. Poradie v zozname je poradie zobrazenia.
+            summary: "{{fields.label}}"
+          - label: Tlačidlo
+            name: cta
+            widget: object
+            fields:
+              - label: Text tlačidla
+                name: label
+                widget: string
+                pattern:
+                  - ^.{1,48}$
+                  - Najviac 48 znakov.
+              - label: Cieľ odkazu
+                name: target
+                widget: string
+                pattern:
+                  - ^.{1,250}$
+                  - Najviac 250 znakov.
+                hint: "Použite odkaz na sekciu, napríklad #contact alebo #pricing, alebo celú adresu HTTPS."
       - name: footer
         label: Pätička a sociálne siete
         file: data/sections/footer.json
@@ -1354,8 +1488,9 @@ collections:
                 pattern:
                   - ^.{1,250}$
                   - Najviac 250 znakov.
-                hint: "Použite existujúcu sekciu, napríklad #contact, alebo trasu /galeria."
+                hint: "Použite odkaz na sekciu, napríklad #contact alebo #pricing, alebo celú adresu HTTPS."
             hint: Položky presuňte ťahaním. Poradie v zozname je poradie zobrazenia.
+            summary: "{{fields.label}}"
           - label: Nadpis sociálnych sietí
             name: socialTitle
             widget: string

@@ -4,18 +4,23 @@
   "items": [
     {
       "id": "stanovistia",
+      "showInOverview": false,
       "value": "100+",
       "label": "stanovíšť na cvičenie",
       "visible": true
     },
     {
       "id": "treningy",
+      "showInHero": true,
+      "showInOverview": false,
       "value": "20+",
       "label": "druhov tréningu",
       "visible": true
     },
     {
       "id": "clenovia",
+      "showInHero": true,
+      "heroLabel": "Spokojných členov",
       "value": "400+",
       "label": "členov, ktorí nám dôverujú",
       "visible": true
@@ -40,6 +45,8 @@
     },
     {
       "id": "rok",
+      "showInHero": true,
+      "showInOverview": false,
       "value": "365",
       "label": "dní v roku",
       "visible": true

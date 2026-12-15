@@ -7,7 +7,7 @@ const firstClass = (node,name) => byClass(node,name)[0];
 const firstTag = (node,name) => byTag(node,name)[0];
 const sectionHeading = (title, lead='') => `<div class="section-head"><div><h2 class="section-title">${esc(title)}</h2></div>${lead?`<p class="section-subtitle">${esc(lead)}</p>`:''}</div>`;
 const optimized = (photo,width) => `/optimized/${width}${photo.src}.webp`;
-const demoLabel = photo => photo?.demo?'Ilustračná fotografia pre staging. Nezobrazuje zariadenie Fresh Fit.':'';
+const demoLabel = photo => photo?.demo?'Ilustračný záber pre staging. Neslúži na identifikáciu stroja.':'';
 const cropClass = photo => `content-crop-${photo.crop}`;
 
 function photoTag(photo, { width=640, css='', eager=false }={}) {
@@ -21,8 +21,9 @@ function figure(photo, options={}) {
   return `<figure class="content-photo">${photoTag(photo,options)}${caption?`<figcaption>${esc(caption)}</figcaption>`:''}</figure>`;
 }
 
-function card(item,{idPrefix='item',icon=''}={}) {
-  return `<article id="${idPrefix}-${item.id}" class="service" data-content-id="${item.id}">${icon}${figure(item.photo)}<h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></article>`;
+function serviceCard(item,icon,index) {
+  const number=String(index+1).padStart(2,'0');
+  return `<article id="sluzba-${item.id}" class="service reveal" data-content-id="${item.id}" data-num="${number}" style="--i:${index%3}">${icon??''}${figure(item.photo)}<h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></article>`;
 }
 
 function link(entry,css='btn btn-primary') {
@@ -51,11 +52,6 @@ function optional(doc,id,model) {
   return node;
 }
 
-function blocks(doc,id,model,contents,lead=model.lead) {
-  if(!active(model)) return;
-  insertBefore(byId(doc,'pricing'),`<section class="services light-section content-block" id="${id}" data-section="${id}"><div class="container">${sectionHeading(model.title,lead)}${contents}</div></section>`);
-}
-
 function setContact(doc,{sections,settings,contact}) {
   const anchor=(node,newHref,label)=>{
     setAttr(node,'href',newHref);
@@ -74,9 +70,11 @@ function setContact(doc,{sections,settings,contact}) {
     anchor(firstTag(email,'a'),'mailto:'+settings.email,settings.email);
     setText(byId(section,'cms-hours-weekday'),weekday);
     setText(byId(section,'cms-hours-weekend'),weekend);
-    const map=firstClass(section,'contact-map-link');
-    setText(firstTag(map,'p'),settings.address);
-    anchor(firstTag(map,'a'),'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(settings.address),sections.contact.mapLabel);
+    const destination=encodeURIComponent(settings.address);
+    setText(firstTag(firstClass(section,'map-location'),'strong'),contact.brand);
+    setText(byId(section,'mapAddress'),settings.address);
+    anchor(byId(section,'mapDirections'),'https://www.google.com/maps/dir/?api=1&destination='+destination,sections.contact.mapLabel);
+    setAttr(byId(section,'mapFrame'),'data-map-src','https://maps.google.com/maps?output=embed&q='+destination);
   }
   const legacy=byId(doc,'ff-legacy');
   if(legacy){
@@ -100,7 +98,7 @@ function setSchema(doc,{sections,settings,contact}) {
   const original=schema.address;
   const hours=(days,value)=>({'@type':'OpeningHoursSpecification',dayOfWeek:days,...value});
   Object.assign(schema,{
-    name:contact.brand, description:settings.hero_subtitle, telephone:contact.telephone,
+    name:contact.brand, description:sections.hero.subtitle, telephone:contact.telephone,
     email:settings.email,address:{'@type':'PostalAddress',...contact.address},
     openingHoursSpecification:[
       hours(['Monday','Tuesday','Wednesday','Thursday','Friday'],contact.weekday),
@@ -117,10 +115,12 @@ function setSchema(doc,{sections,settings,contact}) {
 }
 
 function renderHome(doc,data) {
-  const {sections:s,settings,prices,announcement,trainers,marquee,vouchers}=data;
-  setText(byId(doc,'cms-hero-line1'),settings.hero_line1);
-  setText(byId(doc,'rotWord'),settings.hero_line2);
-  setText(byId(doc,'cms-hero-subtitle'),settings.hero_subtitle);
+  const {sections:s,prices,announcement,trainers,marquee,vouchers}=data;
+  setText(byId(doc,'cms-hero-line1'),s.hero.headline);
+  const word=byId(doc,'rotWord');
+  setText(word,s.hero.firstWord);
+  setAttr(word,'data-words',JSON.stringify(s.hero.words));
+  setText(byId(doc,'cms-hero-subtitle'),s.hero.subtitle);
   const ctas=byTag(firstClass(doc,'hero-ctas'),'a');
   for(const [index,entry] of [s.hero.primary,s.hero.secondary].entries()){
     setAttr(ctas[index],'href',entry.target);
@@ -140,25 +140,31 @@ function renderHome(doc,data) {
   if(preload) setAttr(preload,'href',heroUrl);
   const stats=firstClass(doc,'hero-stats');
   if(active(s.statistics)){
-    const shortStats=s.statistics.items.filter(item=>active(item)&&['treningy','clenovia','rok'].includes(item.id));
+    const shortStats=s.statistics.items.filter(item=>active(item)&&item.showInHero).slice(0,3);
     const [openingHour,openingMinute]=data.contact.weekday.opens.split(':');
-    setHtml(stats,`<div class="hero-stat"><div class="stat-num">${esc(openingHour)}<span>:${esc(openingMinute)}</span></div><div class="stat-label">Otvárame v pracovné dni</div></div>`+
+    setHtml(stats,`<div class="hero-stat"><div class="stat-num">${esc(openingHour)}<span>:${esc(openingMinute)}</span></div><div class="stat-label">Otvárame</div></div>`+
       shortStats.map(item=>{
-        const value=item.value.endsWith('+')?`${esc(item.value.slice(0,-1))}<span>+</span>`:esc(item.value);
-        return `<div class="hero-stat"><div class="stat-num">${value}</div><div class="stat-label">${esc(item.label)}</div></div>`;
+        const numeric=/^(\d{1,5})(\+?)$/.exec(item.value);
+        const value=numeric?`<span class="hcount" data-count="${numeric[1]}">${numeric[1]}</span>${numeric[2]?'<span>+</span>':''}`:esc(item.value);
+        const label=item.heroLabel||item.label.charAt(0).toUpperCase()+item.label.slice(1);
+        return `<div class="hero-stat"><div class="stat-num">${value}</div><div class="stat-label">${esc(label)}</div></div>`;
       }).join(''));
   }else remove(stats);
   const why=optional(doc,'why',s.fitness);
   if(why){
     setCopy(why,s.fitness);
     const stats=firstClass(why,'why-stats');
-    insertBefore(stats,`<p>${esc(s.fitness.intro)}</p><div class="services-grid">${s.fitness.zones.filter(active).map(item=>card(item,{idPrefix:'zona'})).join('')}</div>`);
+    const zones=s['fitness-zones'].zones.filter(active);
     if(active(s.statistics)){
       setAttr(stats,'data-section','statistics');
-      setHtml(stats,s.statistics.items.filter(active).map(({id,label,value})=>
-        `<div class="why-statitem" data-stat="${id}"><div class="why-statnum">${esc(value)}</div><div class="why-statlabel">${esc(label)}</div></div>`).join(''));
-      insertBefore(stats,`<h3>${esc(s.statistics.title)}</h3>`);
+      setAttr(stats,'aria-label',s.statistics.title);
+      setHtml(stats,s.statistics.items.filter(item=>active(item)&&item.showInOverview!==false).map(({id,label,value})=>{
+        const numeric=/^(\d{1,5})(\+?)$/.exec(value);
+        const text=numeric?`<span data-count="${numeric[1]}" data-suffix="${numeric[2]}">${esc(value)}</span>`:esc(value);
+        return `<div class="why-statitem" data-stat="${id}"><div class="why-statnum">${text}</div><div class="why-statlabel">${esc(label)}</div></div>`;
+      }).join(''));
     }else remove(stats);
+    if(zones.length) insertBefore(byId(doc,'services'),`<section class="training-zones dark-section" id="treningove-zony" aria-label="Tréningové zóny"><div class="container"><p class="zone-intro">${esc(s.fitness.intro)}</p><div class="zone-strip">${zones.map(item=>`<article id="zona-${item.id}" class="zone-detail reveal">${figure(item.photo)}<h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></article>`).join('')}</div></div></section>`);
   } else if(active(s.statistics)) {
     insertBefore(byId(doc,'services'),`<section class="why dark-section" id="statistics"><div class="container">${sectionHeading(s.statistics.title)}<div class="why-stats">${s.statistics.items.filter(active).map(item=>`<div class="why-statitem"><div class="why-statnum">${esc(item.value)}</div>${esc(item.label)}</div>`).join('')}</div></div></section>`);
   }
@@ -171,7 +177,11 @@ function renderHome(doc,data) {
     if(announcement.date) setText(byId(news,'oznam-date'),announcement.date);
     else remove(byId(news,'oznam-date'));
     const inner=firstClass(news,'oznam-split__img-inner');
-    if(announcement.photo){
+    if(announcement.linkToSolarium&&active(s.solarium)){
+      setAttr(firstClass(news,'oznam-split'),'class','oznam-split oznam-compact is-visible');
+      remove(firstClass(news,'oznam-split__img'));
+      insertBefore(byId(news,'oznam-text'),'<a class="oznam-more" href="#solarium">Pozrite si solárium <span aria-hidden="true">→</span></a>');
+    }else if(announcement.photo){
       remove(firstClass(news,'oznam-logo-default'));
       setHtml(inner,figure(announcement.photo,{width:960}));
     } else remove(inner);
@@ -182,14 +192,11 @@ function renderHome(doc,data) {
     for(const group of byClass(strip,'marquee-group')) setHtml(group,entries.map(item=>`<span class="mi">${esc(item)}<em> · </em></span>`).join(''));
   }
 
-  blocks(doc,'equipment',s.equipment,`<div class="services-grid">${s.equipment.items.filter(active).map(item=>card(item)).join('')}</div>`);
-  const equipment=byId(doc,'equipment');
-  const serviceSection=optional(doc,'services',s.services);
-  if(equipment&&serviceSection){
-    remove(equipment);
-    serviceSection.parentNode.childNodes.splice(serviceSection.parentNode.childNodes.indexOf(serviceSection),0,equipment);
-    equipment.parentNode=serviceSection.parentNode;
+  const equipment=s.equipment.items.filter(active);
+  if(active(s.equipment)&&equipment.length){
+    insertBefore(byId(doc,'services'),`<section class="equipment dark-section" id="equipment"><div class="container"><div class="equipment-heading reveal"><h2 class="section-title">${esc(s.equipment.title)}</h2><p>${esc(s.equipment.lead)}</p></div><div class="equipment-grid" data-count="${equipment.length}">${equipment.map((item,index)=>`<article id="item-${item.id}" class="equipment-piece reveal${index===0?' equipment-feature':''}${item.photo?'':' equipment-text-only'}" style="--i:${Math.min(index,2)}">${figure(item.photo,{width:index===0?1280:960})}<div class="equipment-copy"><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></div></article>`).join('')}</div></div></section>`);
   }
+  const serviceSection=optional(doc,'services',s.services);
   if(serviceSection){
     setCopy(serviceSection,s.services);
     const grid=firstClass(serviceSection,'services-grid');
@@ -198,17 +205,19 @@ function renderHome(doc,data) {
       return icon?`<div class="service-icon" aria-hidden="true">${serialize(icon)}</div>`:'';
     });
     const ids=['kardio','silovy-trening','skupinove-cvicenia','solarium','vibracna-plosina','sebaobrana'];
-    setHtml(grid,s.services.items.filter(active).map(item=>card(item,{idPrefix:'sluzba',icon:icons[ids.indexOf(item.id)]})).join(''));
+    setHtml(grid,s.services.items.filter(active).map((item,index)=>serviceCard(item,icons[ids.indexOf(item.id)],index)).join(''));
   }
-  blocks(doc,'solarium',s.solarium,`<div class="content-photos">${s.solarium.photos.map(item=>figure(item)).join('')}</div>`+
-    `<p>${esc(s.solarium.operations)}</p><p><a href="#cena-${s.solarium.price.id}">${esc(euro(s.solarium.price.cents))} · ${esc(s.solarium.price.description)}</a></p>${link(s.solarium.cta)}`);
+  if(active(s.solarium)){
+    const solar=s.solarium;
+    insertBefore(byId(doc,'pricing'),`<section class="solarium dark-section" id="solarium"><div class="container solarium-inner${solar.photo?' has-photo':''}"><div class="solarium-copy reveal-left"><h2 class="section-title">${esc(solar.title)}</h2><p class="solarium-lead">${esc(solar.lead)}</p>${solar.operations?`<p class="solarium-operations">${esc(solar.operations)}</p>`:''}<a class="solarium-price" href="#cena-${solar.price.id}"><strong>${esc(euro(solar.price.cents))}</strong><span>${esc(solar.price.description)}</span></a><div class="solarium-action">${link(solar.cta)}</div></div>${solar.photo?`<div class="solarium-media reveal-right">${figure(solar.photo,{width:1280})}</div>`:''}</div></section>`);
+  }
 
   setCopy(byId(doc,'pricing'),s.pricing);
   const priceHtml=Object.entries(priceCategories).map(([category,label])=>{
     const plans=[...prices.values()].filter(item=>active(item)&&item.category===category);
     if(!plans.length) return '';
-    return `<section class="price-group" aria-labelledby="skupina-${category}"><h3 id="skupina-${category}">${label}</h3>`+
-      plans.map(plan=>`<div class="price-row${plan.featured?' featured':''}" id="cena-${plan.id}" data-price-id="${plan.id}"><div class="price-name">${esc(plan.name)}${plan.description?`<small>${esc(plan.description)}</small>`:''}</div><div>${plan.badge?`<span class="price-badge ${plan.featured?'solid':'outline'}">${esc(plan.badge)}</span>`:''}</div><div class="price-value">${esc(euro(plan.cents))}</div></div>`).join('')+'</section>';
+    return `<div class="price-group" role="group" aria-labelledby="skupina-${category}"><h3 id="skupina-${category}">${label}</h3>`+
+      plans.map(plan=>`<div class="price-row${plan.featured?' featured':''}" id="cena-${plan.id}" data-price-id="${plan.id}"><div class="price-name">${esc(plan.name)}${plan.description?`<small>${esc(plan.description)}</small>`:''}</div>${plan.badge?`<span class="price-badge ${plan.featured?'solid':'outline'}">${esc(plan.badge)}</span>`:''}<div class="price-value">${esc(euro(plan.cents))}</div></div>`).join('')+'</div>';
   }).join('');
   setHtml(byId(doc,'cms-pricing-grid'),priceHtml);
   setHtml(firstClass(doc,'pricing-note'),s.pricing.notes.map(esc).join('<br>'));
@@ -216,7 +225,7 @@ function renderHome(doc,data) {
   const voucherSection=optional(doc,'poukazky',s.vouchers);
   if(voucherSection){
     setCopy(voucherSection,s.vouchers);
-    setHtml(byId(doc,'poukazkyGrid'),vouchers.filter(active).map(item=>`<article class="poukazka-card${item.best?' is-best':''}"><div class="poukazka-card-inner">${item.best?'<span class="poukazka-badge">Bestseller</span>':''}${figure(item.photo)}<div class="pc-value"><a href="#cena-${item.price.id}">${esc(euro(item.price.cents))}</a></div><div class="pc-benefit">${esc(item.benefit)}</div><div class="pc-for">${esc(item.for)}</div></div></article>`).join(''));
+    setHtml(byId(doc,'poukazkyGrid'),vouchers.filter(active).map((item,index)=>`<article class="poukazka-card reveal${item.best?' is-best':''}" style="--i:${index}"><div class="poukazka-card-inner">${item.best?'<span class="poukazka-badge">Bestseller</span>':''}<div class="pc-top"><img class="pc-logo" src="/freshfit-logo.webp" alt="" width="30" height="30" loading="lazy"><span class="pc-kicker">Darčeková poukážka</span></div>${figure(item.photo)}<div class="pc-value"><a href="#cena-${item.price.id}">${esc(euro(item.price.cents).replace(/\s*€$/u,''))}<span>€</span></a></div><hr class="pc-perf"><div class="pc-benefit">${esc(item.benefit)}</div><span class="pc-for">${esc(item.for)}</span><div class="pc-foot">${esc(data.contact.brand)} · ${esc(data.contact.address.addressLocality)}</div></div></article>`).join(''));
     setHtml(firstClass(voucherSection,'poukazky-cta'),link(s.vouchers.cta)+`<p class="poukazky-note">${esc(s.vouchers.note)}</p>`);
   }
   const spaces=optional(doc,'priestory',s.gallery);
@@ -224,28 +233,32 @@ function renderHome(doc,data) {
     setCopy(spaces,s.gallery);
     const tiles=byClass(spaces,'priestory-item');
     const grid=tiles[0].parentNode;
-    setHtml(grid,s.gallery.photos.map(item=>`<a class="priestory-item" href="${item.src}">${photoTag(item,{width:960})}${item.caption||item.demo?`<span class="content-caption">${esc(demoLabel(item)||item.caption)}</span>`:''}</a>`).join(''));
+    const overlay=firstClass(tiles[0],'priestory-overlay');
+    const zoom=overlay?`<div class="priestory-overlay" aria-hidden="true">${serialize(overlay)}</div>`:'';
+    setHtml(grid,s.gallery.photos.map((item,index)=>`<a class="priestory-item reveal" style="--i:${index%3}" href="${item.src}">${photoTag(item,{width:960})}${zoom}${item.caption||item.demo?`<span class="content-caption">${esc(demoLabel(item)||item.caption)}</span>`:''}</a>`).join(''));
   }
   const team=optional(doc,'treneri',{visible:active(s.trainers)&&trainers.some(active)});
   if(team){
     unsetAttr(team,'style');
     setCopy(team,s.trainers);
-    setHtml(byId(team,'treneriGrid'),trainers.filter(active).map(item=>{
+    setHtml(byId(team,'treneriGrid'),trainers.filter(active).map((item,index)=>{
       const ig=(item.instagram||'').trim().replace(/^@/,'');
       const social=/^[a-zA-Z0-9._]{1,30}$/.test(ig)?`<a class="trener-contact-link" href="https://www.instagram.com/${ig}/" rel="noopener noreferrer">@${ig}</a>`:'';
       const phone=item.phone?`<a class="trener-contact-link" href="tel:${item.phone}">${esc(item.telefon)}</a>`:'';
-      return `<article class="trener-card"><div class="trener-card-inner">${figure(item.photo,{css:'trener-foto',width:720})}<h3 class="trener-meno">${esc(item.meno)}</h3><span class="trener-rola">${esc(item.rola)}</span><p class="trener-popis">${esc(item.popis)}</p><div class="trener-contact">${phone}${social}</div></div></article>`;
+      return `<article class="trener-card reveal" style="--i:${index%3}"><div class="trener-card-inner">${figure(item.photo,{css:'trener-foto',width:720})}<h3 class="trener-meno">${esc(item.meno)}</h3><span class="trener-rola">${esc(item.rola)}</span><p class="trener-popis">${esc(item.popis)}</p><div class="trener-contact">${phone}${social}</div></div></article>`;
     }).join(''));
   }
   const faq=byId(doc,'faq');
   if(active(s['first-visit'])){
     const first=s['first-visit'];
-    insertBefore(faq,`<section class="faq dark-section content-block" id="prva-navsteva"><div class="container">${sectionHeading(first.title,first.lead)}${link(first.cta)}</div></section>`);
+    if(active(s.faq)){
+      insertBefore(firstClass(faq,'faq-list'),`<aside class="first-visit reveal" id="prva-navsteva"><div><h3>${esc(first.title)}</h3><p>${esc(first.lead)}</p></div>${link(first.cta,'btn btn-outline-white')}</aside>`);
+    }else insertBefore(faq,`<section class="faq dark-section content-block" id="prva-navsteva"><div class="container">${sectionHeading(first.title,first.lead)}${link(first.cta)}</div></section>`);
   }
   if(active(s.faq)){
     setCopy(faq,s.faq);
-    setHtml(firstClass(faq,'faq-list'),s.faq.items.filter(active).map(item=>
-      `<details class="faq-item" id="otazka-${item.id}"><summary class="faq-question">${esc(item.question)}<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>${esc(item.answer)}${item.price?` <a href="#cena-${item.price.id}">${esc(item.price.name)} · ${esc(euro(item.price.cents))}</a>`:''}</p></div></details>`).join(''));
+    setHtml(firstClass(faq,'faq-list'),s.faq.items.filter(active).map((item,index)=>
+      `<details class="faq-item reveal" id="otazka-${item.id}" style="--i:${index%3}"><summary class="faq-question">${esc(item.question)}<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>${esc(item.answer)}${item.price?` <a href="#cena-${item.price.id}">${esc(item.price.name)} · ${esc(euro(item.price.cents))}</a>`:''}</p></div></details>`).join(''));
   }else remove(faq);
   const social=firstClass(doc,'social-cta');
   if(social){setText(firstTag(social,'h2'),s.footer.socialTitle);setText(firstTag(social,'p'),s.footer.socialLead);}
@@ -257,8 +270,9 @@ function renderGallery(doc,{sections,albums}) {
   setText(firstTag(top,'h1'),sections.gallery.pageTitle);
   setText(firstTag(top,'p'),sections.gallery.pageLead);
   setHtml(byId(doc,'albums-container'),albums.length?albums.map(album=>{
-    const cover=figure(album.coverAsset,{width:960});
-    return `<section id="album-${album.slug}" class="album-static"><h2>${esc(album.title)}</h2><time datetime="${album.date}">${new Intl.DateTimeFormat('sk-SK',{dateStyle:'long',timeZone:'UTC'}).format(new Date(album.date))}</time><p>${esc(album.description)}</p><details class="album-details"><summary>${cover}<span>Zobraziť album · ${album.photos.length} fotografií</span></summary><div class="content-photos" data-photo-group>${album.photos.map(item=>`<a href="${item.src}" data-gallery-photo>${figure(item)}</a>`).join('')}</div></details></section>`;
+    const cover=photoTag(album.coverAsset,{width:1280,css:'album-featured__img'});
+    const date=new Intl.DateTimeFormat('sk-SK',{dateStyle:'long',timeZone:'UTC'}).format(new Date(album.date));
+    return `<details id="album-${album.slug}" class="album-details"><summary class="album-featured">${cover}<span class="album-featured__overlay" aria-hidden="true"></span><span class="album-featured__content"><time class="album-featured__badge" datetime="${album.date}">${date}</time><span class="album-featured__title" role="heading" aria-level="2">${esc(album.title)}</span><span class="album-featured__desc">${esc(album.description||'')}</span><span class="album-featured__cta">Zobraziť album · ${album.photos.length} fotografií</span></span></summary><div class="content-photos" data-photo-group>${album.photos.map(item=>`<a href="${item.src}" data-gallery-photo>${figure(item)}</a>`).join('')}</div></details>`;
   }).join(''):'<p class="albums-empty">Zatiaľ žiadne albumy.</p>');
 }
 

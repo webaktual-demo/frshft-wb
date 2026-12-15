@@ -47,6 +47,29 @@
     window.setInterval(updateBadges, 60000);
   }
 
+  const mapToggle = document.getElementById('mapToggle');
+  const mapFrame = document.getElementById('mapFrame');
+  if (mapToggle && mapFrame?.dataset.mapSrc) {
+    mapToggle.hidden = false;
+    mapToggle.addEventListener('click', () => {
+      const open = mapFrame.hidden;
+      if (open) {
+        const iframe = document.createElement('iframe');
+        iframe.title = 'Interaktívna mapa Fresh Fit v Google Maps';
+        iframe.referrerPolicy = 'no-referrer';
+        iframe.allowFullscreen = true;
+        iframe.src = mapFrame.dataset.mapSrc;
+        mapFrame.append(iframe);
+      } else {
+        mapFrame.replaceChildren();
+      }
+      mapFrame.hidden = !open;
+      mapFrame.parentElement.classList.toggle('map-open', open);
+      mapToggle.setAttribute('aria-expanded', String(open));
+      mapToggle.textContent = open ? 'Skryť mapu' : 'Načítať mapu';
+    });
+  }
+
   const gallery = document.getElementById('galleryLightbox');
   const modal = gallery || document.getElementById('lightbox');
   if (!modal) return;

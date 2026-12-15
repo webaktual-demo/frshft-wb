@@ -39,6 +39,7 @@ test('Static HTML includes every current active price, gallery and public contac
   const home=parse(pages['index.html']);
   const plans=[...content.prices.values()].filter(plan=>plan.visible!==false);
   assert.equal(byClass(home,'price-row').length,plans.length);
+  assert.ok(byClass(home,'price-group').every(group=>group.tagName==='div'));
   for(const plan of plans) {
     const row=byId(home,'cena-'+plan.id);
     assert.ok(row,plan.id);
@@ -50,8 +51,17 @@ test('Static HTML includes every current active price, gallery and public contac
   assert.match(attr(byClass(home,'hero-bg')[0],'style'),/\/images\/priestory\/5\.webp/);
   assert.match(attr(byClass(home,'hero-bg')[0],'style'),/\/images\/priestory\/5-m\.webp/);
   assert.equal(byClass(home,'hero-stat').length,4);
-  assert.equal(compact(byId(home,'cms-hero-subtitle')),content.settings.hero_subtitle);
+  assert.equal(compact(byId(home,'cms-hero-subtitle')),content.sections.hero.subtitle);
+  assert.equal(compact(byId(home,'cms-hero-line1')),'Vaše telo bude');
+  assert.equal(compact(byId(home,'rotWord')),'pružnejšie');
+  assert.deepEqual(JSON.parse(attr(byId(home,'rotWord'),'data-words')),['silnejšie','zdravšie','pružnejšie','vo forme']);
   assert.equal(byClass(home,'trener-card').length,content.trainers.filter(x=>x.visible!==false).length);
+  assert.equal(byTag(byId(home,'solarium'),'img').length,1);
+  assert.match(attr(byTag(byId(home,'solarium'),'img')[0],'src'),/sol-green\.webp/);
+  assert.equal(byTag(byId(home,'contact'),'iframe').length,0);
+  const map=new URL(attr(byId(home,'mapFrame'),'data-map-src'));
+  assert.equal(map.hostname,'maps.google.com');
+  assert.equal(map.searchParams.get('q'),content.settings.address);
   assert.equal(byTag(byId(home,'faq'),'details').length,content.sections.faq.items.filter(x=>x.visible!==false).length);
   const schema=JSON.parse(byTag(home,'script').find(node=>attr(node,'type')==='application/ld+json').childNodes[0].value);
   assert.equal(schema.address.streetAddress,content.contact.address.streetAddress);
@@ -69,7 +79,7 @@ test('Static HTML includes every current active price, gallery and public contac
 test('CMS content changes propagate to HTML and stay inert as text',async()=>{
   const content=await staging();
   const malicious='</script><img src=x onerror=alert(1)>';
-  content.settings.hero_subtitle=malicious;
+  content.sections.hero.subtitle=malicious;
   content.sections.equipment.items.reverse();
   content.sections.equipment.items.push({id:'docasny-test',title:malicious,text:'Test',visible:true,category:'specialne'});
   content.announcement.visible=false;
@@ -97,16 +107,17 @@ test('A committed demo asset is accepted only in staging and is labelled in HTML
     await fs.cp('images',path.join(temp,'images'),{recursive:true});
     await fs.mkdir(path.join(temp,'admin'));
     await fs.copyFile('admin/config.yml',path.join(temp,'admin/config.yml'));
-    await fs.mkdir(path.join(temp,'images/demo'));
+    await fs.mkdir(path.join(temp,'images/demo'),{recursive:true});
     await fs.copyFile('images/priestory/5-m.webp',path.join(temp,'images/demo/test.webp'));
     const heroPath=path.join(temp,'data/sections/hero.json');
     const hero=JSON.parse(await fs.readFile(heroPath,'utf8'));
     hero.photo.src='/images/demo/test.webp';
     await fs.writeFile(heroPath,JSON.stringify(hero));
     await assert.rejects(loadContent({root:temp,branch:'staging'}),/neevidovaná/);
-    await fs.writeFile(path.join(temp,'data/demo-assets.json'),JSON.stringify({
-      items:[{src:hero.photo.src,source:'Lokálna testovacia fixture',license:'Testovacie dáta',placement:'Hero'}],
-    }));
+    const inventory=path.join(temp,'data/demo-assets.json');
+    const demos=JSON.parse(await fs.readFile(inventory,'utf8'));
+    demos.items.push({src:hero.photo.src,source:'Lokálna testovacia fixture',license:'Testovacie dáta',placement:'Hero'});
+    await fs.writeFile(inventory,JSON.stringify(demos));
     await assert.rejects(loadContent({root:temp,branch:'main'}),/iba vo vetve staging/);
     await assert.rejects(loadContent({root:temp,branch:'feature/test'}),/iba vo vetve staging/);
     const content=await loadContent({root:temp,branch:'staging'});

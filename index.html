@@ -712,10 +712,20 @@ Pre začiatočníkov aj profesionálov.</p>
         </div>
       </div>
       <div class="contact-map reveal">
-        <div class="contact-map-link">
-          <p>A. Mišúta 23, 971 01 Prievidza</p>
-          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=A.%20Mi%C5%A1%C3%BAta%2023%2C%20971%2001%20Prievidza" target="_blank" rel="noopener noreferrer">Otvoriť navigáciu v Google Maps</a>
+        <div class="map-preview">
+          <img class="map-art" src="/images/location-plan.svg" alt="" width="720" height="420" loading="lazy">
+          <div class="map-location">
+            <p class="map-caption">Schematický náhľad · bez mierky</p>
+            <strong>Fresh Fit</strong>
+            <p id="mapAddress">A. Mišúta 23, 971 01 Prievidza</p>
+          </div>
         </div>
+        <div class="map-actions">
+          <button type="button" class="btn btn-primary" id="mapToggle" aria-controls="mapFrame" aria-expanded="false" aria-describedby="mapNotice" hidden>Načítať mapu</button>
+          <a class="btn btn-outline-white" id="mapDirections" href="https://www.google.com/maps/dir/?api=1&amp;destination=A.%20Mi%C5%A1%C3%BAta%2023%2C%20971%2001%20Prievidza" target="_blank" rel="noopener noreferrer">Otvoriť navigáciu v Google Maps</a>
+          <p id="mapNotice">Interaktívna mapa sa spojí so službou Google až po kliknutí.</p>
+        </div>
+        <div id="mapFrame" hidden></div>
       </div>
     </div>
   </div>
@@ -861,5 +871,6 @@ Pre začiatočníkov aj profesionálov.</p>
 </script>
 
 <script defer src="/vendor/site-interactions.js"></script>
+<script defer src="/vendor/site-motion.js"></script>
 </body>
 </html>
