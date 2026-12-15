@@ -1,10 +1,7 @@
 # Fresh Fit · ďalšia etapa na schválenie
 
-Etapa 04 doladí existujúci vizuálny základ Fresh Fit. Pôvodný hero s autentickou fotografiou, mobilným výrezom, kompozíciou, CTA a štatistikami ostáva východiskom. Kratší text a nový CMS model sú pripravené v etape 03.
+Etapa 04 obnovila vizuálny základ pôvodného Fresh Fit a cielené vylepšenia sprístupnila na stagingu. Výsledky a screenshoty sú v [ETAPA_04_REPORT.md](ETAPA_04_REPORT.md).
 
-1. Na stagingu s vlastníkom overiť prihlásenie a editačný cyklus podľa [ETAPA_03_REPORT.md](ETAPA_03_REPORT.md).
-2. Na existujúce sekcie nadviazať individuálnym doladením vybavenia, solária, skupinových služieb, kategorizovaného cenníka a FAQ. Použiť [DESIGN_PLAN.md](DESIGN_PLAN.md).
-3. V mobile a na desktope skontrolovať typografiu, kontrast, jemné progresívne animácie, zobrazenie bez JS, fotografie a výkon. Prejsť celú maticu šírok v [QA_CHECKLIST.md](QA_CHECKLIST.md).
-4. V etape 05 doplniť potvrdené fotografie a texty a uzavrieť otvorené cenové podmienky. V etape 06 vykonať úplnú akceptáciu a vyžiadať schválenie produkčného vydania.
-
-Začiatok etapy 04 čaká na schválenie vlastníka.
+1. Na stagingu sa prihláste cez GitHub a overte publikovanie a obnovu jednej testovacej úpravy. Použite izolovaný postup v reporte etapy 04.
+2. Etapa 05 doplní schválené fotky Hip Thrust a Orloja, popisy a finálne texty. Výmena patrí do **Vybavenie a stroje**. Použite [DEMO_ASSETS.md](DEMO_ASSETS.md) a uzavrite otvorené cenové podmienky z [CMS_CONTENT_INVENTORY.md](CMS_CONTENT_INVENTORY.md).
+3. V etape 06 načítajte čerstvé produkčné dáta, porovnajte vetvy, odstráňte dočasné fotografie a overte produkčný build, SEO, funkčnosť a prístupnosť. Produkčné nasadenie má samostatné schválenie.
