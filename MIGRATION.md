@@ -135,3 +135,26 @@ Limity overenia: neprebehol skutočný GitHub OAuth login, zápis cez CMS, Cloud
 - Read-only GitHub credential test: ?iadne pou?ite?n? prihl?senie; klientsk? Write pr?va zatia? nepotvrden?. Manu?lne overenie je povinn? pred klientsk?m testom.
 - Wrangler whoami: existuj?ci ??et je outagelab@gmail.com, nie potvrden? webaktual.demo@gmail.com. Do nespr?vneho ??tu sa ni? nenasadzuje; treba sa prihl?si? do spr?vneho ??tu v prehliada?i/CLI. OAuth aplik?cie, secrets a Pages projekt neboli v cie?ovom ??te vytvoren?.
 - DNS a vidite?nos? repozit?ra nezmenen?. Skuto?n? klientsk? prihl?senie, CMS publikovanie a automatick? cloud build ost?vaj? neoveren? do dokon?enia manu?lnej konfigur?cie.
+
+
+### V?sledok commitu a pushu
+
+Implementa?n? commit `bbbfca6` vznikol nad overenou vzdialenou main `e08974e`; n?sledn? be?n? `git push origin main` bol odmietnut?, preto?e Git nem? meno/prihl?senie a interakt?vne prihlasovanie bolo vypnut?. Vzdialen? repozit?r sa t?mto pokusom nezmenil. Migra?n? klon je `C:/Users/gebrl/Desktop/frshft-wb-main/.migration/remote`. Obsahuje iba zdrojov? s?bory a p?vodn? Git hist?riu; jeho umiestnenie pod .migration neznamen?, ?e sa z?lohy odosielaj?.
+
+Manu?lne prihl?senie existuj?cim GitHub ??tom s Write pr?stupom (lok?lny PowerShell, nie heslo/token do chatu):
+
+```powershell
+git credential-manager github login
+git -C C:/Users/gebrl/Desktop/frshft-wb-main/.migration/remote fetch origin main
+git -C C:/Users/gebrl/Desktop/frshft-wb-main/.migration/remote log --oneline HEAD..origin/main
+```
+
+Ak posledn? pr?kaz vyp??e nov? vzdialen? commity, najprv ich porovna? a integrova?; inak:
+
+```powershell
+git -C C:/Users/gebrl/Desktop/frshft-wb-main/.migration/remote push origin main
+```
+
+Push nepou??va force a pr?padn? s?be?n? aktualiz?ciu bezpe?ne odmietne. Ak chcete, aby push dokon?il agent, sta?? po prihl?sen? ozn?mi?, ?e GitHub pr?stup je pripraven?. Pri Cloudflare pou?ite prehliada? prihl?sen? ako webaktual.demo@gmail.com; CLI ??et sa tu nemenil.
+
+Fin?lne lok?lne testy: 8/8 ?spe?n?ch vr?tane staging callback/scope a odmietnutia expirovan?ho aj bud?ceho podp?san?ho state. Produk?n? aj staging build ?spe?n? (1 aktu?lny album, 124 variantov obr?zkov); oba generovan? CMS configy skontrolovan?. Build/config a secret scan reporty s? lok?lne v .migration. Skuto?n? cloudov? kroky ?akaj? na autentifik?ciu a manu?lnu konfigur?ciu pod?a vy??ie uveden?ho postupu.
