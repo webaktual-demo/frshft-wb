@@ -5,97 +5,125 @@
       "price": 6,
       "description": "",
       "featured": true,
-      "badge": ""
+      "badge": "",
+      "id": "jednorazovy-vstup",
+      "category": "vstupy"
     },
     {
       "name": "Študent / Senior",
       "price": 5,
       "description": "jednorazový vstup so zľavou",
       "featured": false,
-      "badge": "Zľava"
+      "badge": "Zľava",
+      "id": "jednorazovy-zlavneny",
+      "category": "vstupy"
     },
     {
       "name": "5-vstupová permanentka",
       "price": "27.50",
       "description": "platnosť 60 dní",
       "featured": false,
-      "badge": ""
+      "badge": "",
+      "id": "permanentka-5",
+      "category": "vstupy"
     },
     {
       "name": "10-vstupová permanentka",
       "price": 45,
       "description": "platnosť 60 dní",
       "featured": false,
-      "badge": ""
+      "badge": "",
+      "id": "permanentka-10",
+      "category": "vstupy"
     },
     {
       "name": "10-vstupová študent / senior",
       "price": 40,
       "description": "platnosť 60 dní",
       "featured": false,
-      "badge": "Zľava"
+      "badge": "Zľava",
+      "id": "permanentka-10-zlavnena",
+      "category": "vstupy"
     },
     {
       "name": "Mesačná permanentka",
       "price": 44,
       "description": "neobmedzený vstup, platnosť 30 dní",
       "featured": true,
-      "badge": "BESTSELLER"
+      "badge": "BESTSELLER",
+      "id": "permanentka-mesacna",
+      "category": "vstupy"
     },
     {
       "name": "Mesačná študentská permanentka",
       "price": 39,
       "description": "neobmedzený vstup, platnosť 30 dní",
       "featured": false,
-      "badge": "Zľava"
+      "badge": "Zľava",
+      "id": "permanentka-mesacna-student",
+      "category": "vstupy"
     },
     {
       "name": "Ročná permanentka",
       "price": 460,
       "description": "najvýhodnejšia ponuka",
       "featured": false,
-      "badge": "Šetríte 68 €"
+      "badge": "Šetríte 68 €",
+      "id": "permanentka-rocna",
+      "category": "vstupy"
     },
     {
       "featured": false,
       "name": "Skupinové cvičenie 8 vstupov",
       "price": 44,
-      "description": "platnosť 60 dní"
+      "description": "platnosť 60 dní",
+      "id": "skupinove-8",
+      "category": "skupinove"
     },
     {
       "name": "Vibračná plošina",
       "price": 2,
       "description": "10 minút",
       "featured": false,
-      "badge": ""
+      "badge": "",
+      "id": "vibracna-plosina",
+      "category": "doplnky"
     },
     {
       "name": "Solárium",
       "price": 0.4,
       "description": "za minútu",
       "featured": false,
-      "badge": ""
+      "badge": "",
+      "id": "solarium",
+      "category": "doplnky"
     },
     {
       "name": "Sebaobrana",
       "price": "3.50",
       "description": "jednorazový vstup",
       "featured": false,
-      "badge": ""
+      "badge": "",
+      "id": "sebaobrana-vstup",
+      "category": "sebaobrana"
     },
     {
       "name": "Sebaobrana",
       "price": 24,
       "description": "8-vstupová permanentka",
       "featured": false,
-      "badge": "Výhodná"
+      "badge": "Výhodná",
+      "id": "sebaobrana-8",
+      "category": "sebaobrana"
     },
     {
       "name": "Zapožičanie uteráka",
       "price": 1,
       "description": "",
       "featured": false,
-      "badge": ""
+      "badge": "",
+      "id": "uterak",
+      "category": "doplnky"
     }
   ]
 }

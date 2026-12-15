@@ -1,0 +1,27 @@
+{
+  "title": "Všetko, čo potrebujete pre kvalitný tréning.",
+  "lead": "Na jednom mieste, v príjemnom prostredí a za férovú cenu.",
+  "visible": true,
+  "legacyHeroDigest": "8d527adb5be0cf79455e67c632eec64955c626e881ec00bd27c307540ea73d41",
+  "intro": "Vhodné pre začiatočníkov aj pokročilých.",
+  "zones": [
+    {
+      "id": "silova",
+      "title": "Plnohodnotná silová zóna",
+      "text": "K dispozícii máte silové klietky, lavičky, vzpieračské platformy a voľné váhy na silový trojboj, vzpieranie aj funkčný silový tréning.",
+      "visible": true
+    },
+    {
+      "id": "kardio",
+      "title": "Klasická posilňovňa a kardio",
+      "text": "Klasická zóna zahŕňa stroje na izolované cviky, kladkové systémy, bežecké pásy a veslárske trenažéry.",
+      "visible": true
+    },
+    {
+      "id": "atmosfera",
+      "title": "Priateľská atmosféra",
+      "text": "Zakladáme si na priateľskej atmosfére a čistote, aby ste sa u nás cítili dobre od prvej návštevy.",
+      "visible": true
+    }
+  ]
+}

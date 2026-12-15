@@ -1,0 +1,22 @@
+{
+  "title": "Solárium",
+  "lead": "Oddych a príjemné opálenie po tréningu.",
+  "visible": true,
+  "photos": [
+    {
+      "src": "/images/gallery/oznam-solarium.webp",
+      "alt": "Solárium vo Fresh Fit",
+      "crop": "center"
+    },
+    {
+      "src": "/images/solarium/sol-off.webp",
+      "alt": "Pohľad na solárium",
+      "crop": "center"
+    }
+  ],
+  "priceId": "solarium",
+  "cta": {
+    "label": "Opýtajte sa nás",
+    "target": "#contact"
+  }
+}

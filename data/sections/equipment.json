@@ -1,0 +1,28 @@
+{
+  "title": "Výnimočné vybavenie",
+  "lead": "Plne funkčné stroje a vybavenie.",
+  "visible": true,
+  "items": [
+    {
+      "id": "jednorucky",
+      "title": "Jednoručky",
+      "text": "Jednoručky stupňované po 1 kg až do 70 kg.",
+      "category": "silove",
+      "visible": true
+    },
+    {
+      "id": "hip-thrust",
+      "title": "Hip Thrust",
+      "text": "Jediný stroj daného typu v Prievidzi.",
+      "category": "specialne",
+      "visible": true
+    },
+    {
+      "id": "orloj",
+      "title": "Orloj",
+      "text": "Univerzálny stroj na hrudník a ramená.",
+      "category": "specialne",
+      "visible": true
+    }
+  ]
+}

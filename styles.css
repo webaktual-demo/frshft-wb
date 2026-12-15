@@ -331,9 +331,9 @@ img { max-width: 100%; display: block; }
 .hero-bg {
   position: absolute;
   inset: 0;
-  background-image: url('images/priestory/5.webp');
+  background-image: var(--hero-photo, url('images/priestory/5.webp'));
+  background-position: var(--hero-crop, center center);
   background-size: cover;
-  background-position: center center;
   background-repeat: no-repeat;
   z-index: 0;
   opacity: 1 !important;
@@ -343,7 +343,10 @@ img { max-width: 100%; display: block; }
   will-change: auto !important;
 }
 @media (max-width: 900px) {
-  .hero-bg { background-image: url('images/priestory/5-m.webp'); }
+  .hero-bg {
+    background-image: var(--hero-mobile-photo, url('images/priestory/5-m.webp'));
+    background-position: var(--hero-mobile-crop, center center);
+  }
 }
 /* Dark overlay — gradient pre lepšiu čitateľnosť textu */
 .hero::before {

@@ -1,0 +1,10 @@
+{
+  "title": "Darček, ktorý má zmysel.",
+  "lead": "Darčeková poukážka Fresh Fit je vhodná pre každého, kto chce začať cvičiť, urobiť niečo pre svoje zdravie alebo si jednoducho dopriať viac pohybu. Poukážku vám pripravíme na počkanie.",
+  "visible": true,
+  "cta": {
+    "label": "Mám záujem o poukaz",
+    "target": "#contact"
+  },
+  "note": "Poukaz vystavíme na počkanie — stačí prísť alebo zavolať."
+}

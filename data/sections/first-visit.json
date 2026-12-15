@@ -1,0 +1,9 @@
+{
+  "title": "Prvýkrát u nás?",
+  "lead": "Nemusíte mať obavy. Odpovede na najčastejšie otázky nájdete nižšie. A ak budete potrebovať poradiť, radi vám pomôžeme priamo na recepcii.",
+  "visible": true,
+  "cta": {
+    "label": "Ako sa k nám dostať",
+    "target": "#contact"
+  }
+}

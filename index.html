@@ -59,7 +59,6 @@
 <title>Fresh Fit — Moderné fitnescentrum v Prievidzi</title>
 <meta name="description" content="Fresh Fit — moderné fitnescentrum v srdci Prievidze. Otvorené každý deň. Akceptujeme Multisport." />
 <link rel="preload" as="image" href="images/priestory/5.webp" media="(min-width: 901px)" fetchpriority="high">
-<link rel="preload" as="image" href="freshfit-logo-intro.webp" imagesrcset="freshfit-logo-intro-600.webp 600w, freshfit-logo-intro.webp 960w" imagesizes="min(82vw, 480px)" fetchpriority="high">
 <!-- INTRO — kritické CSS overlayu inline, aby prekryl obrazovku od prvého vykreslenia (žiadny FOUC). Animácie a prechody sú v styles.css. -->
 <style>
   #intro{position:fixed;inset:0;z-index:99999;}
@@ -93,7 +92,6 @@
 </style>
 <link rel="stylesheet" href="styles.css" />
 <link rel="stylesheet" href="styles-sections.css" />
-<style>html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis [data-lenis-prevent],.lenis [data-lenis-prevent-wheel],.lenis [data-lenis-prevent-touch],.lenis [data-lenis-prevent-vertical],.lenis [data-lenis-prevent-horizontal]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}.lenis.lenis-autoToggle{transition-property:overflow;transition-duration:1ms;transition-behavior:allow-discrete}</style>
 <link rel="icon" type="image/x-icon" href="favicon.ico" />
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
@@ -138,7 +136,7 @@
 
 <script defer src="/vendor/privacy-cleanup.js"></script>
 </head>
-<body>
+<body data-rendered>
 <div id="ff-legacy" role="main">
   <img src="freshfit-logo-legacy.png" alt="Fresh Fit" width="90" height="90" loading="lazy">
   <h1>Fresh Fit</h1>
@@ -150,66 +148,6 @@
     <a href="mailto:msmont@inmail.sk">msmont@inmail.sk</a>
   </p>
 </div>
-<!-- ============ INTRO — loading curtain reveal (len index.html) ============ -->
-<div id="intro" aria-hidden="true">
-  <div class="intro-panel intro-panel--top"></div>
-  <div class="intro-panel intro-panel--bottom"></div>
-  <div class="intro-center">
-    <img src="freshfit-logo-intro.webp" srcset="freshfit-logo-intro-600.webp 600w, freshfit-logo-intro.webp 960w" sizes="min(82vw, 480px)" alt="" class="intro-logo" width="960" height="960" fetchpriority="high" decoding="async">
-    <span class="intro-line"></span>
-  </div>
-</div>
-<script>
-/* INTRO — beží pri KAŽDOM načítaní index.html.
-   Prepnutie na „raz za session": stačí odkomentovať dva riadky označené [SESSION] nižšie. */
-(function () {
-  if (document.documentElement.classList.contains('legacy-browser')) return;
-  var intro = document.getElementById('intro');
-  if (!intro) return;
-  // [SESSION] if (sessionStorage.getItem('ffIntroSeen')) { intro.parentNode.removeChild(intro); return; }
-  // [SESSION] sessionStorage.setItem('ffIntroSeen', '1');
-  var docEl = document.documentElement;
-  window.scrollTo(0, 0);
-  docEl.style.overflow = 'hidden';
-  // overflow:hidden neblokuje programový scroll (Lenis prekladá koliesko na window.scrollTo),
-  // preto počas intra blokujeme scroll udalosti priamo — capture fáza beží pred Lenis handlermi
-  var SCROLL_KEYS = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '];
-  function blockScroll(e) {
-    if (e.type === 'keydown' && SCROLL_KEYS.indexOf(e.key) === -1) return;
-    e.preventDefault();
-    e.stopPropagation();
-  }
-  ['wheel', 'touchmove', 'keydown'].forEach(function (ev) {
-    window.addEventListener(ev, blockScroll, { passive: false, capture: true });
-  });
-  var done = false;
-  function cleanup() {
-    if (done) return;
-    done = true;
-    docEl.style.overflow = '';
-    ['wheel', 'touchmove', 'keydown'].forEach(function (ev) {
-      window.removeEventListener(ev, blockScroll, { capture: true });
-    });
-    if (intro.parentNode) intro.parentNode.removeChild(intro);
-  }
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    // Bez pohybu: krátke statické logo, potom len odfadovanie overlayu
-    setTimeout(function () {
-      intro.classList.add('intro--fade');
-      setTimeout(cleanup, 320);
-    }, 500);
-  } else {
-    setTimeout(function () {
-      intro.classList.add('intro--reveal');
-      intro.querySelector('.intro-panel--top').addEventListener('transitionend', function (e) {
-        if (e.propertyName === 'transform') cleanup();
-      });
-    }, 1600);
-  }
-  setTimeout(cleanup, 3500); // safety — force-remove, keby transitionend nezbehol
-})();
-</script>
-
 <div class="scroll-progress"><span id="scrollProgressBar"></span></div>
 
 <!-- ============ NAV ============ -->
@@ -236,6 +174,7 @@
 </nav>
 
 <!-- ============ HERO ============ -->
+<main id="hlavny-obsah">
 <header class="hero" id="top">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-glow" aria-hidden="true"></div>
@@ -282,25 +221,7 @@ Pre začiatočníkov aj profesionálov.</p>
 
 <!-- ============ MARQUEE (horný pás — render z CMS) ============ -->
 <div class="marquee-strip" data-marquee="marquee1" aria-hidden="true">
-  <div class="marquee-inner" data-dir="left">
-    <div class="marquee-group">
-      <span class="mi">Solárium<em> · </em></span>
-      <span class="mi">Vibračná plošina<em> · </em></span>
-      <span class="mi">Skupinové lekcie<em> · </em></span>
-      <span class="mi">Silový tréning<em> · </em></span>
-      <span class="mi">Kardio zóna<em> · </em></span>
-      <span class="mi">Multisport<em> · </em></span>
-      <span class="mi">Prievidza<em> · </em></span>
-    </div>
-    <div class="marquee-group" aria-hidden="true">
-      <span class="mi">Solárium<em> · </em></span>
-      <span class="mi">Vibračná plošina<em> · </em></span>
-      <span class="mi">Skupinové lekcie<em> · </em></span>
-      <span class="mi">Silový tréning<em> · </em></span>
-      <span class="mi">Kardio zóna<em> · </em></span>
-      <span class="mi">Multisport<em> · </em></span>
-      <span class="mi">Prievidza<em> · </em></span>
-    </div>
+  <div class="marquee-inner" data-dir="left"><div class="marquee-group"></div><div class="marquee-group" aria-hidden="true"></div>
   </div>
 </div>
 
@@ -333,23 +254,7 @@ Pre začiatočníkov aj profesionálov.</p>
 
 <!-- ============ MARQUEE 2 (pás pod oznamami — render z CMS) ============ -->
 <div class="marquee-strip" data-marquee="marquee2" aria-hidden="true">
-  <div class="marquee-inner" data-dir="right">
-    <div class="marquee-group">
-      <span class="mi">400+ ČLENOV<em> · </em></span>
-      <span class="mi">15 ROKOV SKÚSENOSTÍ<em> · </em></span>
-      <span class="mi">800 m² PRIESTORU<em> · </em></span>
-      <span class="mi">OTVORENÉ 365 DNÍ V ROKU<em> · </em></span>
-      <span class="mi">MODERNÉ VYBAVENIE<em> · </em></span>
-      <span class="mi">PRÍJEMNÁ ATMOSFÉRA<em> · </em></span>
-    </div>
-    <div class="marquee-group" aria-hidden="true">
-      <span class="mi">400+ ČLENOV<em> · </em></span>
-      <span class="mi">15 ROKOV SKÚSENOSTÍ<em> · </em></span>
-      <span class="mi">800 m² PRIESTORU<em> · </em></span>
-      <span class="mi">OTVORENÉ 365 DNÍ V ROKU<em> · </em></span>
-      <span class="mi">MODERNÉ VYBAVENIE<em> · </em></span>
-      <span class="mi">PRÍJEMNÁ ATMOSFÉRA<em> · </em></span>
-    </div>
+  <div class="marquee-inner" data-dir="right"><div class="marquee-group"></div><div class="marquee-group" aria-hidden="true"></div>
   </div>
 </div>
 
@@ -475,73 +380,7 @@ Pre začiatočníkov aj profesionálov.</p>
         <h2 class="section-title">Férovo a <span class="accent">bez záväzkov.</span></h2>
       </div>
     </div>
-    <div class="pricing-table reveal" id="cms-pricing-grid">
-      <div class="price-row">
-        <div class="price-name">Jednorazový vstup</div>
-        <div></div>
-        <div class="price-value">5<span>,</span>50 €</div>
-      </div>
-      <div class="price-row">
-        <div class="price-name">Študent / Senior <small>jednorazový vstup so zľavou</small></div>
-        <div class="price-badge outline">Zľava</div>
-        <div class="price-value">4<span>,</span>50 €</div>
-      </div>
-      <div class="price-row">
-        <div class="price-name">5-vstupová permanentka <small>platnosť 30 dní</small></div>
-        <div></div>
-        <div class="price-value">24 €</div>
-      </div>
-      <div class="price-row">
-        <div class="price-name">10-vstupová permanentka <small>platnosť 60 dní</small></div>
-        <div></div>
-        <div class="price-value">42 €</div>
-      </div>
-      <div class="price-row">
-        <div class="price-name">10-vstupová študent <small>platnosť 60 dní</small></div>
-        <div class="price-badge outline">Zľava</div>
-        <div class="price-value">38 €</div>
-      </div>
-      <div class="price-row featured">
-        <div class="price-name">Mesačná permanentka <small>neobmedzený vstup</small></div>
-        <div class="price-badge bestseller">BESTSELLER</div>
-        <div class="price-value">41 €</div>
-      </div>
-      <div class="price-row">
-        <div class="price-name">Mesačná študentská permanentka <small>neobmedzený vstup</small></div>
-        <div class="price-badge outline">Zľava</div>
-        <div class="price-value">36 €</div>
-      </div>
-      <div class="price-row">
-        <div class="price-name">Ročná permanentka <small>najvýhodnejšia ponuka</small></div>
-        <div class="price-badge outline">Šetríte 57 €</div>
-        <div class="price-value">435 €</div>
-      </div>
-      <div class="price-row">
-        <div class="price-name">Vibračná plošina <small>10 minút</small></div>
-        <div></div>
-        <div class="price-value">1<span>,</span>70 €</div>
-      </div>
-      <div class="price-row">
-        <div class="price-name">Solárium <small>za minútu</small></div>
-        <div></div>
-        <div class="price-value">0<span>,</span>40 €</div>
-      </div>
-      <div class="price-row">
-        <div class="price-name">Sebaobrana <small>jednorazový vstup</small></div>
-        <div></div>
-        <div class="price-value">3 €</div>
-      </div>
-      <div class="price-row">
-        <div class="price-name">Sebaobrana <small>8-vstupová permanentka</small></div>
-        <div class="price-badge outline">Výhodná</div>
-        <div class="price-value">22 €</div>
-      </div>
-      <div class="price-row">
-        <div class="price-name">Zapožičanie uteráka</div>
-        <div></div>
-        <div class="price-value">1 €</div>
-      </div>
-    </div>
+    <div class="pricing-table reveal" id="cms-pricing-grid"></div>
     <p class="pricing-note">
       Akceptujeme <strong>Multisport</strong> kartu · platba kartou alebo v hotovosti<br/>
       <small>Solárium a vibračná plošina dostupné priamo v priestoroch fitnescentra.</small><br/>
@@ -787,62 +626,7 @@ Pre začiatočníkov aj profesionálov.</p>
       </div>
       <p class="section-subtitle" style="color:rgba(255,255,255,0.6)">Nemusíte mať obavy. Odpovede na najčastejšie otázky nájdete nižšie. A ak budete potrebovať poradiť, radi vám pomôžeme priamo na recepcii.</p>
     </div>
-    <div class="faq-list">
-      <div class="faq-item reveal" style="--i:1">
-        <button class="faq-question" aria-expanded="false">
-          Je to vhodné pre začiatočníkov?
-          <span class="faq-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="faq-answer" role="region">
-          <p>Áno, naši tréneri sa prispôsobia každému bez ohľadu na kondíciu. Nezáleží na tom, či ste nikdy pred tým necvičili alebo máte dlhú pauzu — privítame vás a ukážeme vám, kde začať.</p>
-        </div>
-      </div>
-      <div class="faq-item reveal" style="--i:2">
-        <button class="faq-question" aria-expanded="false">
-          Sú tam sprchy a šatne?
-          <span class="faq-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="faq-answer" role="region">
-          <p>Áno, k dispozícii sú plne vybavené šatne aj sprchy. Môžete prísť priamo do práce alebo kamkoľvek — po tréningu si dáte sprchu a odídete svieži.</p>
-        </div>
-      </div>
-      <div class="faq-item reveal" style="--i:3">
-        <button class="faq-question" aria-expanded="false">
-          Kde parkovať?
-          <span class="faq-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="faq-answer" role="region">
-          <p>Parkovanie sa nachádza vedľa budovy, pri pošte.</p>
-        </div>
-      </div>
-      <div class="faq-item reveal" style="--i:4">
-        <button class="faq-question" aria-expanded="false">
-          Čo priniesť na prvý tréning?
-          <span class="faq-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="faq-answer" role="region">
-          <p>Pohodlné oblečenie, čistú vnútornú obuv a dobrú náladu. Uterák si môžete požičať priamo u nás za 1 €.</p>
-        </div>
-      </div>
-      <div class="faq-item reveal" style="--i:5">
-        <button class="faq-question" aria-expanded="false">
-          Akceptujete MultiSport?
-          <span class="faq-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="faq-answer" role="region">
-          <p>Áno, MultiSport kartu akceptujeme. Okrem toho platíte aj kartou aj v hotovosti — ako vám to vyhovuje.</p>
-        </div>
-      </div>
-      <div class="faq-item reveal" style="--i:6">
-        <button class="faq-question" aria-expanded="false">
-          Ako sa prihlásiť na skupinovú lekciu?
-          <span class="faq-icon" aria-hidden="true">+</span>
-        </button>
-        <div class="faq-answer" role="region">
-          <p>Kontaktujte nás telefonicky alebo osobne na recepcii. Skupinové lekcie prebiehajú pravidelne — opýtajte sa nás na aktuálny rozvrh.</p>
-        </div>
-      </div>
-    </div>
+    <div class="faq-list"></div>
   </div>
 </section>
 
@@ -938,6 +722,7 @@ Pre začiatočníkov aj profesionálov.</p>
 </section>
 
 <!-- ============ FOOTER ============ -->
+</main>
 <footer class="footer">
   <div class="container footer-inner">
     <div class="footer-top">
@@ -976,512 +761,9 @@ Pre začiatočníkov aj profesionálov.</p>
   </div>
 </footer>
 
-<div id="backToTop" class="back-to-top" role="button" aria-label="Späť hore" tabindex="0">
+<a href="#top" id="backToTop" class="back-to-top" aria-label="Späť hore">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
-</div>
-
-<!-- ============ SKRIPTY ============ -->
-<script>
-// ── Nav scroll + mobile toggle ────────────────────────────────
-const nav = document.getElementById("nav");
-window.addEventListener("scroll", () => {
-  nav.classList.toggle("scrolled", window.scrollY > 20);
-}, { passive: true });
-
-const toggle = document.getElementById("navToggle");
-const menu   = document.getElementById("navMenu");
-toggle.addEventListener("click", () => {
-  const isOpen = toggle.classList.toggle("open");
-  menu.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", String(isOpen));
-});
-menu.querySelectorAll("a").forEach(a => {
-  a.addEventListener("click", () => {
-    toggle.classList.remove("open");
-    menu.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-  });
-});
-
-// ── Reveal on scroll (Intersection Observer) ─────────────────
-const revealObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add("visible");
-      revealObs.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
-document.querySelectorAll(".reveal, .reveal-left, .reveal-right").forEach(el => revealObs.observe(el));
-// Fallback IBA na mobile: zaruč, že žiadny obsah nezostane skrytý (opacity:0),
-// keby observer pri scrolle s dynamickou adresnou lištou nezareagoval.
-if (window.matchMedia("(max-width: 768px)").matches) {
-  setTimeout(() => {
-    document.querySelectorAll(".reveal, .reveal-left, .reveal-right")
-      .forEach(el => el.classList.add("visible"));
-  }, 700);
-}
-
-// ── Count-up animation ────────────────────────────────────────
-function animateCount(el) {
-  const target = parseInt(el.dataset.count, 10);
-  if (!target) return;
-  const suffix = el.dataset.suffix !== undefined ? el.dataset.suffix : el.textContent.replace(/\d+/, '');
-  const duration = 1800;
-  const startTime = performance.now();
-  (function update(now) {
-    const progress = Math.min((now - startTime) / duration, 1);
-    const eased    = 1 - Math.pow(1 - progress, 3);
-    el.textContent = Math.floor(eased * target) + suffix;
-    if (progress < 1) requestAnimationFrame(update);
-  })(startTime);
-}
-const countObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting && e.target.dataset.count) {
-      animateCount(e.target);
-      countObs.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.5 });
-document.querySelectorAll(".why-stat[data-count], .stat-number[data-count]").forEach(el => countObs.observe(el));
-
-// ── Back to top ───────────────────────────────────────────────
-const btt = document.getElementById("backToTop");
-window.addEventListener("scroll", () => btt.classList.toggle("visible", window.scrollY > 400), { passive: true });
-btt.addEventListener("click",   () => (window.lenis ? window.lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: "smooth" })));
-btt.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") (window.lenis ? window.lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: "smooth" })); });
-
-// ── FAQ Accordion ─────────────────────────────────────────────
-document.querySelectorAll(".faq-question").forEach(btn => {
-  btn.addEventListener("click", function () {
-    const item   = this.closest(".faq-item");
-    const isOpen = item.classList.contains("open");
-    document.querySelectorAll(".faq-item.open").forEach(el => {
-      el.classList.remove("open");
-      el.querySelector(".faq-question").setAttribute("aria-expanded", "false");
-    });
-    if (!isOpen) { item.classList.add("open"); this.setAttribute("aria-expanded", "true"); }
-  });
-});
-
-// ── Priestory lightbox ────────────────────────────────────────
-(function () {
-  const items   = document.querySelectorAll(".priestory-item");
-  const lb      = document.getElementById("lightbox");
-  const lbImg   = document.getElementById("lightboxImg");
-  const lbClose = document.getElementById("lightboxClose");
-  const lbPrev  = document.getElementById("lightboxPrev");
-  const lbNext  = document.getElementById("lightboxNext");
-  let cur = 0;
-  const srcs = Array.from(items).map(el => el.querySelector("img").src);
-
-  const open  = idx => { cur = idx; lbImg.src = srcs[cur]; lb.classList.add("open"); document.body.style.overflow = "hidden"; lbClose.focus(); };
-  const close = ()  => { lb.classList.remove("open"); document.body.style.overflow = ""; items[cur].focus(); };
-  const prev  = ()  => { cur = (cur - 1 + srcs.length) % srcs.length; lbImg.src = srcs[cur]; };
-  const next  = ()  => { cur = (cur + 1) % srcs.length; lbImg.src = srcs[cur]; };
-
-  items.forEach((item, i) => {
-    item.tabIndex = 0;
-    item.role = "button";
-    item.setAttribute("aria-label", "Zobraziť fotografiu " + (i + 1));
-    item.addEventListener("click",   () => open(i));
-    item.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); } });
-  });
-  lbClose.addEventListener("click", close);
-  lbPrev .addEventListener("click", prev);
-  lbNext .addEventListener("click", next);
-  lb     .addEventListener("click", e => { if (e.target === lb) close(); });
-  document.addEventListener("keydown", e => {
-    if (!lb.classList.contains("open")) return;
-    if (e.key === "Escape")     close();
-    if (e.key === "ArrowLeft")  prev();
-    if (e.key === "ArrowRight") next();
-  });
-})();
-
-
-</script>
-
-<!-- ============ CMS CONTENT LOADER ============ -->
-<script>
-(function(){
-  // Nastavenia
-  fetch('/data/settings.json').then(function(r){return r.ok?r.json():null;})
-  .then(function(s){
-    if(!s)return;
-    function set(id,v){var e=document.getElementById(id);if(e&&v)e.textContent=v;}
-    set('cms-hero-line1',s.hero_line1);
-    set('cms-hero-line2',s.hero_line2);
-    set('cms-hero-subtitle',s.hero_subtitle);
-    set('cms-hours-weekday',s.hours_weekday);
-    set('cms-hours-weekend',s.hours_weekend);
-    var ph=document.querySelector('#contact [href^="tel:"]');
-    if(ph&&s.phone){ph.textContent=s.phone;ph.href='tel:'+s.phone.replace(/\s/g,'');}
-    var em=document.querySelector('#contact [href^="mailto:"]');
-    if(em&&s.email){em.textContent=s.email;em.href='mailto:'+s.email;}
-  }).catch(function(){});
-
-  // Cenník
-  fetch('/data/pricing.json').then(function(r){return r.ok?r.json():null;})
-  .then(function(d){
-    if(!d||!d.plans||!d.plans.length)return;
-    var g=document.getElementById('cms-pricing-grid');
-    if(!g)return;
-    function fmt(p){
-      var raw=String(p).trim();
-      if(!/^[0-9]+([.,][0-9]{1,2})?$/.test(raw))return '';
-      var value=Number(raw.replace(',', '.'));
-      if(!Number.isFinite(value))return '';
-      var s=value.toFixed(2);
-      if(s.slice(-3)==='.00')return s.slice(0,-3)+' €';
-      var pts=s.split('.');
-      return pts[0]+'<span>,</span>'+pts[1]+' €';
-    }
-    g.innerHTML=d.plans.map(function(p){
-      var badge=p.badge||'';
-      var bdg=badge?'<div class="price-badge '+(p.featured?'bestseller':'outline')+'">'+badge+'</div>':'<div></div>';
-      var sub=p.description?'<small>'+p.description+'</small>':'';
-      return'<div class="price-row'+(p.featured?' featured':'')+'">'+
-        '<div class="price-name">'+p.name+sub+'</div>'+
-        bdg+
-        '<div class="price-value">'+fmt(p.price)+'</div>'+
-        '</div>';
-    }).join('');
-  }).catch(function(){});
-})();
-</script>
-
-<!-- ============ OZNAM LOADER ============ -->
-<script>
-(function(){
-  // Build-time image variants; original remains the fallback.
-  function optImg(path, w){
-    if(!path) return path;
-    if(/^https?:\/\//i.test(path)) return path;
-    var p = path.charAt(0)==='/' ? path : '/'+path;
-    return '/optimized/' + w + p + '.webp';
-  }
-  fetch('/data/oznam.json')
-    .then(function(r){return r.ok?r.json():null;})
-    .then(function(d){
-      if(!d||!d.visible||!d.title) return;
-      var s   = document.getElementById('oznam');
-      var t   = document.getElementById('oznam-title');
-      var x   = document.getElementById('oznam-text');
-      var dt  = document.getElementById('oznam-date');
-      var img = document.getElementById('oznam-img');
-      if(t)  t.textContent  = d.title;
-      if(x)  x.textContent  = d.text  || '';
-      if(dt) dt.textContent = d.date  || '';
-      var defLogo = document.querySelector('.oznam-logo-default');
-      // Reveal sa spustí až keď je obrázok načítaný+dekódovaný A sekcia vo viewporte.
-      var imgReady = !(img && d.image), inView = false, split = document.querySelector('.oznam-split');
-      function reveal(){
-        if(!imgReady || !inView || !split || split.classList.contains('is-visible')) return;
-        void split.offsetHeight; // skrytý stav musí byť vykreslený pred transition
-        requestAnimationFrame(function(){ split.classList.add('is-visible'); });
-      }
-      function markReady(){ imgReady = true; reveal(); }
-      if(img) {
-        if(d.image) {
-          img.addEventListener('load', function(){
-            // decode() môže zlyhať — obrázok je aj tak použiteľný
-            (img.decode ? img.decode() : Promise.resolve()).then(markReady, markReady);
-          });
-          img.onerror = function(){
-            if(this.dataset.done){ // zlyhal aj záložný zdroj: neskrývať obsah navždy
-              this.style.display = 'none';
-              if(defLogo) defLogo.style.display = '';
-              markReady();
-              return;
-            }
-            this.dataset.done=1; this.src=this.dataset.fb;
-          };
-          img.setAttribute('decoding','async');
-          img.dataset.fb = d.image;
-          img.alt = d.title || '';
-          img.src = optImg(d.image, 960);
-          if(defLogo) defLogo.style.display = 'none';
-        } else {
-          img.style.display = 'none';
-        }
-      }
-      if(s) s.style.display = '';
-      var navOz = document.getElementById('nav-oznam');
-      if(navOz && navOz.parentElement) navOz.parentElement.style.display = '';
-      if(split){
-        if(!('IntersectionObserver' in window)){ inView = true; reveal(); return; }
-        var obs = new IntersectionObserver(function(entries){
-          entries.forEach(function(e){
-            if(e.isIntersecting){
-              inView = true;
-              obs.unobserve(e.target);
-              reveal();
-            }
-          });
-        },{threshold:0.2});
-        obs.observe(split);
-      }
-    }).catch(function(){});
-})();
-</script>
-
-
-<!-- ============ ODZNAK OTVORENÉ/ZATVORENÉ ============ -->
-<script>
-(function(){
-  function run(){
-    var badges=document.querySelectorAll('.open-badge');
-    if(!badges.length)return;
-    var d=new Date(),day=d.getDay(),m=d.getHours()*60+d.getMinutes();
-    var o=(day>=1&&day<=5)?7*60:8*60, c=(day>=1&&day<=5)?20*60:18*60;
-    var open=m>=o&&m<c;
-    badges.forEach(function(el){
-      el.className='open-badge '+(open?'is-open':'is-closed');
-      el.querySelector('.open-label').textContent=open?'Teraz otvorené':'Teraz zatvorené';
-    });
-  }
-  run();setInterval(run,60000);
-})();
-</script>
-
-<!-- ============ MARQUEE — render z CMS + konštantná rýchlosť ============ -->
-<script>
-(function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var SEP = '<em> · </em>';
-  var PXPS = 60; // konštantná rýchlosť: 60 px/s bez ohľadu na počet fráz
-  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-  // normalizuj pole — zvládne string aj prípadný objekt {text:"..."}
-  function norm(arr){
-    if (!Array.isArray(arr)) return null;
-    var out = arr.map(function(x){
-      if (typeof x === 'string') return x;
-      if (x && typeof x === 'object'){ for (var k in x){ if (typeof x[k] === 'string') return x[k]; } }
-      return '';
-    }).filter(function(s){ return s && s.trim(); });
-    return out.length ? out : null;
-  }
-  function buildGroup(phrases){
-    return phrases.map(function(p){ return '<span class="mi">' + esc(p) + SEP + '</span>'; }).join('');
-  }
-  var strips = [].slice.call(document.querySelectorAll('.marquee-strip[data-marquee]'));
-  if (!strips.length) return;
-
-  // Idempotentné: animáciu nastaví len RAZ; znova ju prestaví IBA ak sa
-  // reálne zmení šírka kópie (reálny resize). Tým sa vyhne retime/skoku
-  // bežiacej CSS animácie pri opakovanom volaní.
-  function applySpeed(strip){
-    if (reduce) return;
-    var inner = strip.querySelector('.marquee-inner');
-    var group = inner && inner.querySelector('.marquee-group');
-    if (!inner || !group) return;
-    var w = group.getBoundingClientRect().width; // šírka jednej kópie obsahu
-    if (!w) return;
-    if (strip._mqW != null && Math.abs(w - strip._mqW) < 1) return; // šírka nezmenená → nič nerob
-    strip._mqW = w;
-    inner.style.animationName = (inner.getAttribute('data-dir') === 'right') ? 'marqueeRight' : 'marqueeScroll';
-    inner.style.animationTimingFunction = 'linear';
-    inner.style.animationIterationCount = 'infinite';
-    inner.style.animationDuration = (w / PXPS).toFixed(2) + 's';
-  }
-  function applyAll(){ strips.forEach(applySpeed); }
-
-  // Animáciu spusti RAZ — až keď je obsah finalizovaný a fonty načítané
-  // (inak by sa šírka zmenila a duration by sa prestavila → skok).
-  function start(){
-    if (start._done) return; start._done = true;
-    requestAnimationFrame(function(){ requestAnimationFrame(applyAll); });
-  }
-  function finalizeAndStart(){
-    if (document.fonts && document.fonts.ready){
-      document.fonts.ready.then(start);
-      setTimeout(start, 1500); // poistka, keby fonts.ready nezbehol
-    } else {
-      start();
-    }
-  }
-
-  // Obsah poskladaj LEN RAZ: z CMS, inak ponechaj hardkódovaný fallback.
-  fetch('/data/marquee.json?v=' + Date.now(), { cache: 'no-store' })
-    .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(d){
-      if (!d) return;
-      strips.forEach(function(strip){
-        var phrases = norm(d[strip.getAttribute('data-marquee')]);
-        if (!phrases) return; // fallback ostáva
-        var html = buildGroup(phrases);
-        var inner = strip.querySelector('.marquee-inner');
-        var groups = inner.querySelectorAll('.marquee-group');
-        groups[0].innerHTML = html;
-        if (groups.length > 1) { groups[1].innerHTML = html; } // presne 2 identické kópie
-        else {
-          var dup = document.createElement('div');
-          dup.className = 'marquee-group'; dup.setAttribute('aria-hidden', 'true');
-          dup.innerHTML = html; inner.appendChild(dup);
-        }
-        // poistka: nech nikdy nie sú viac než 2 kópie
-        var all = inner.querySelectorAll('.marquee-group');
-        for (var i = all.length - 1; i >= 2; i--) { all[i].parentNode.removeChild(all[i]); }
-      });
-    })
-    .catch(function(){})
-    .then(finalizeAndStart); // spusti animáciu RAZ až po finalizácii obsahu
-
-  // Re-measure IBA pri reálnom resize (debounce); applySpeed je idempotentný.
-  var rt;
-  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(applyAll, 200); });
-})();
-</script>
-
-<!-- ============ LENIS SMOOTH SCROLL ============ -->
-<script src="/vendor/lenis.min.js"></script>
-<script>
-(function(){
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (typeof Lenis === 'undefined') return;
-  if (document.documentElement.dataset.lite) return;
-  var lenis = new Lenis({ lerp: 0.1, smoothWheel: true, anchors: true });
-  window.lenis = lenis;
-  function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
-  requestAnimationFrame(raf);
-})();
-</script>
-
-<!-- ============ POUKÁŽKY — render z CMS + 3D tilt ============ -->
-<script>
-(function(){
-  var grid = document.getElementById('poukazkyGrid');
-  if (!grid) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-  function tiltCard(card){
-    if (reduce) return;
-    var inner = card.querySelector('.poukazka-card-inner');
-    if (!inner) return;
-    var mx = 0, my = 0, ticking = false;
-    function apply(){
-      ticking = false;
-      var r = card.getBoundingClientRect();
-      var px = (mx - r.left) / r.width, py = (my - r.top) / r.height;
-      inner.style.transform = 'rotateX(' + ((0.5-py)*9).toFixed(2) + 'deg) rotateY(' + ((px-0.5)*11).toFixed(2) + 'deg) translateY(-8px)';
-      inner.style.setProperty('--mx', (px*100).toFixed(1) + '%');
-      inner.style.setProperty('--my', (py*100).toFixed(1) + '%');
-    }
-    card.addEventListener('mousemove', function(e){ mx = e.clientX; my = e.clientY; if(!ticking){ ticking = true; requestAnimationFrame(apply); } });
-    card.addEventListener('mouseleave', function(){ inner.style.transform = ''; });
-  }
-  function render(items){
-    grid.innerHTML = items.map(function(p, i){
-      var best = !!p.best;
-      var badge = best ? '<span class="poukazka-badge">Bestseller</span>' : '';
-      return '<div class="poukazka-card' + (best ? ' is-best' : '') + ' reveal" style="transition-delay:' + (0.05 + i*0.08).toFixed(2) + 's">' +
-        '<div class="poukazka-card-inner">' + badge +
-          '<div class="pc-top"><img class="pc-logo" src="freshfit-logo.webp" alt="" loading="lazy" /><span class="pc-kicker">Darčeková poukážka</span></div>' +
-          '<div class="pc-value">' + esc(p.value) + '<span>€</span></div>' +
-          '<hr class="pc-perf" />' +
-          '<div class="pc-benefit">' + esc(p.benefit) + '</div>' +
-          '<span class="pc-for">' + esc(p.for) + '</span>' +
-          '<div class="pc-foot">Fresh Fit · Prievidza</div>' +
-        '</div></div>';
-    }).join('');
-    var cards = [].slice.call(grid.querySelectorAll('.poukazka-card'));
-    cards.forEach(tiltCard);
-    if (reduce) { cards.forEach(function(c){ c.classList.add('visible'); }); return; }
-    var obs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
-    }, {threshold: 0.1});
-    cards.forEach(function(c){ obs.observe(c); });
-    setTimeout(function(){ cards.forEach(function(c){ c.classList.add('visible'); }); }, 1200);
-  }
-  fetch('/data/poukazky.json').then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(d){ if (d && d.items && d.items.length) render(d.items); })
-    .catch(function(){});
-})();
-</script>
-
-<!-- ============ TRÉNERI — render z CMS + 3D tilt ============ -->
-<script>
-(function(){
-  var section = document.getElementById('treneri');
-  var grid = document.getElementById('treneriGrid');
-  if (!section || !grid) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-  function escAttr(s){ return esc(s).replace(/"/g,'&quot;'); }
-  // Build-time image variants; original remains the fallback.
-  function optImg(path, w){
-    if(!path) return path;
-    if(/^https?:\/\//i.test(path)) return path;
-    var p = path.charAt(0)==='/' ? path : '/'+path; // normalizuj na cestu so '/'
-    return '/optimized/' + w + p + '.webp';
-  }
-  // reálna hodnota? prázdne a zástupné "XXX"/"@XXXXXX" sa neberú
-  function realVal(s){ s = (s==null?'':String(s)).trim(); if(!s) return ''; if(/x{2,}/i.test(s)) return ''; return s; }
-  function tiltCard(card){
-    if (reduce) return;
-    var inner = card.querySelector('.trener-card-inner');
-    if (!inner) return;
-    var mx = 0, my = 0, ticking = false;
-    function apply(){
-      ticking = false;
-      var r = card.getBoundingClientRect();
-      var px = (mx - r.left) / r.width, py = (my - r.top) / r.height;
-      inner.style.transform = 'rotateX(' + ((0.5-py)*9).toFixed(2) + 'deg) rotateY(' + ((px-0.5)*11).toFixed(2) + 'deg) translateY(-8px)';
-      inner.style.setProperty('--mx', (px*100).toFixed(1) + '%');
-      inner.style.setProperty('--my', (py*100).toFixed(1) + '%');
-    }
-    card.addEventListener('mousemove', function(e){ mx = e.clientX; my = e.clientY; if(!ticking){ ticking = true; requestAnimationFrame(apply); } });
-    card.addEventListener('mouseleave', function(){ inner.style.transform = ''; });
-  }
-  function render(items){
-    grid.innerHTML = items.map(function(p, i){
-      var foto = p.foto ? '<img class="trener-foto" src="' + escAttr(optImg(p.foto, 720)) + '" data-fb="' + escAttr(p.foto) + '" alt="' + escAttr(p.meno) + '" loading="lazy" decoding="async" onerror="if(this.dataset.done)return;this.dataset.done=1;this.onerror=null;this.src=this.dataset.fb;" />' : '<div class="trener-foto trener-foto--empty" aria-hidden="true"></div>';
-      var popis = p.popis ? '<p class="trener-popis">' + esc(p.popis) + '</p>' : '';
-      var ICON_TEL = '<svg class="trener-contact-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
-      var ICON_IG = '<svg class="trener-contact-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>';
-      var contactParts = [];
-      var telRaw = realVal(p.telefon);
-      if (telRaw) {
-        var telHref = telRaw.replace(/\s+/g, '');
-        contactParts.push('<a class="trener-contact-link" href="tel:' + escAttr(telHref) + '">' + ICON_TEL + '<span>' + esc(telRaw) + '</span></a>');
-      }
-      var igHandle = realVal(p.instagram).replace(/^[@#]+/, '');
-      if (igHandle) {
-        contactParts.push('<a class="trener-contact-link" href="https://instagram.com/' + escAttr(igHandle) + '" target="_blank" rel="noopener">' + ICON_IG + '<span>@' + esc(igHandle) + '</span></a>');
-      }
-      var contact = contactParts.length ? '<div class="trener-contact">' + contactParts.join('') + '</div>' : '';
-      return '<div class="trener-card reveal" style="transition-delay:' + (0.05 + i*0.08).toFixed(2) + 's">' +
-        '<div class="trener-card-inner">' +
-          foto +
-          '<h3 class="trener-meno">' + esc(p.meno) + '</h3>' +
-          '<span class="trener-rola">' + esc(p.rola) + '</span>' +
-          popis +
-          contact +
-        '</div></div>';
-    }).join('');
-    var cards = [].slice.call(grid.querySelectorAll('.trener-card'));
-    cards.forEach(tiltCard);
-    if (reduce) { cards.forEach(function(c){ c.classList.add('visible'); }); return; }
-    var obs = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
-    }, {threshold: 0.1});
-    cards.forEach(function(c){ obs.observe(c); });
-    setTimeout(function(){ cards.forEach(function(c){ c.classList.add('visible'); }); }, 1200);
-  }
-  fetch('/data/treneri.json?v=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(d){
-      if (d && d.treneri && d.treneri.length) {
-        section.style.display = '';
-        var navTr = document.getElementById('nav-treneri');
-        if (navTr && navTr.parentElement) navTr.parentElement.style.display = '';
-        render(d.treneri);
-      }
-    })
-    .catch(function(){});
-})();
-</script>
+</a>
 
 <!-- ============ VIBRAČNÁ rotujúci showcase + DOPLNKY 3D tilt + SCROLL PROGRESS ============ -->
 <script>
@@ -1578,46 +860,6 @@ document.querySelectorAll(".faq-question").forEach(btn => {
 })();
 </script>
 
-<!-- ============ HERO — rotujúce slovo + počítadlá + scroll ============ -->
-<script>
-(function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var WORDS = ['silnejšie','zdravšie','pružnejšie','vo forme'];
-  // štart najdlhším slovom: neskoršie slová nie sú širšie → nadpis sa nepočíta
-  // ako nový najväčší obsah (LCP) pri každej zmene
-  var rot = document.getElementById('rotWord'), wi = Math.max(0, WORDS.indexOf(rot ? rot.textContent : ''));
-  if (rot && !reduce) {
-    setInterval(function(){
-      rot.style.opacity = '0'; rot.style.transform = 'translateY(10px)';
-      setTimeout(function(){ wi = (wi+1) % WORDS.length; rot.textContent = WORDS[wi]; rot.style.opacity = '1'; rot.style.transform = 'none'; }, 380);
-    }, 2300);
-  }
-  function countUp(el){ var t = +el.getAttribute('data-count'), d = 1400, s = null; function step(ts){ if(!s) s = ts; var p = Math.min((ts-s)/d, 1); var e = 1-Math.pow(1-p,3); el.textContent = Math.round(e*t); if(p<1) requestAnimationFrame(step); } requestAnimationFrame(step); }
-  document.querySelectorAll('.hcount').forEach(function(el){ if(reduce){ el.textContent = el.getAttribute('data-count'); } else { countUp(el); } });
-  // ===== HERO SCROLL FADE — desktop only; opacity PRESNE 1 navrchu, fade 60→320px =====
-  (function(){
-    var hero = document.querySelector('.hero');
-    var text = hero && hero.querySelector('.hero-text');
-    if(!hero || !text) return;
-    var mq = window.matchMedia('(min-width: 769px)');
-    var START = 220, RANGE = 420, ticking = false; // START/RANGE = laditeľné konštanty
-    function smooth(t){ return t*t*(3-2*t); }
-    function update(){
-      ticking = false;
-      var y = window.pageYOffset || 0;
-      var p = (y - START) / RANGE; p = p<0?0:(p>1?1:p);
-      var e = smooth(p);
-      text.style.opacity = String(1 - e);
-      text.style.transform = 'translateY(' + (e*40) + 'px)';
-    }
-    function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
-    function enable(){ window.addEventListener('scroll', onScroll, {passive:true}); update(); }
-    function disable(){ window.removeEventListener('scroll', onScroll); text.style.opacity=''; text.style.transform=''; }
-    function apply(){ mq.matches ? enable() : disable(); }
-    apply();
-    if(mq.addEventListener) mq.addEventListener('change', function(){ disable(); apply(); }); else mq.addListener(apply);
-  })();
-})();
-</script>
+<script defer src="/vendor/site-interactions.js"></script>
 </body>
 </html>

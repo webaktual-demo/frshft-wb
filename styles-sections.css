@@ -1670,3 +1670,51 @@ a.news-card { color: inherit; text-decoration: none; }
 .light-section .section-title .accent,
 .price-badge.outline,
 .pricing-note strong { color: var(--accent-ink); }
+
+/* Rendered content stays available before enhancements initialize. */
+body[data-rendered] :is(.reveal, .reveal-left, .reveal-right) {
+  opacity: 1;
+  transform: none;
+}
+.content-crop-center { object-position: center; }
+.content-crop-top { object-position: top; }
+.content-crop-bottom { object-position: bottom; }
+.content-crop-left { object-position: left; }
+.content-crop-right { object-position: right; }
+.content-block { padding-block: clamp(36px, 7vw, 88px); }
+.content-photo { margin: 0; min-width: 0; }
+.content-photo img { display: block; width: 100%; max-height: 480px; object-fit: cover; }
+.content-photo figcaption, .content-caption { padding: .5rem; }
+.content-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: 1rem; }
+.content-demo-label { position: absolute; top: 20%; left: 1rem; padding: 6px 12px; background: #101510; color: white; z-index: 3; }
+.hero:has(.content-demo-label) .hero-bg { z-index: auto; }
+.price-group > h3 { padding: 1rem 1.25rem; background: var(--surface-2); }
+.price-name, .pc-benefit, .pc-for { min-width: 0; overflow-wrap: anywhere; }
+.album-static { margin-block: 0 2rem; }
+.album-details > summary { cursor: pointer; margin-block: 1rem; }
+.album-details > summary img { height: clamp(180px, 34vw, 420px); }
+.album-details .content-photos img { aspect-ratio: 4 / 3; }
+.faq-item > summary { cursor: pointer; list-style: none; }
+.faq-item > summary::-webkit-details-marker { display: none; }
+.faq-item[open] .faq-answer { max-height: none; }
+.faq-item[open] .faq-icon { transform: rotate(45deg); }
+body[data-rendered] .nav:not(.nav-enhanced) .nav-toggle { display: none; }
+@media (max-width: 768px) {
+  body[data-rendered] .nav:not(.nav-enhanced) { position: relative; }
+  body[data-rendered] .nav:not(.nav-enhanced) .nav-inner { height: auto; min-height: 60px; flex-wrap: wrap; }
+  body[data-rendered] .nav:not(.nav-enhanced) .nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+    position: static;
+    width: 100%;
+    order: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-rendered] *, body[data-rendered] *::before, body[data-rendered] *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Pozrite sa, kde budete trénovať.",
+  "lead": "",
+  "visible": true,
+  "pageTitle": "Galéria.",
+  "pageLead": "Fotky z nášho fitnescentra a akcií.",
+  "photos": [
+    {
+      "src": "/images/priestory/2.webp",
+      "alt": "Fresh Fit priestory",
+      "crop": "center"
+    },
+    {
+      "src": "/images/priestory/3.webp",
+      "alt": "Fresh Fit priestory",
+      "crop": "center"
+    },
+    {
+      "src": "/images/priestory/4.webp",
+      "alt": "Fresh Fit priestory",
+      "crop": "center"
+    },
+    {
+      "src": "/images/priestory/5.webp",
+      "alt": "Fresh Fit priestory",
+      "crop": "center"
+    },
+    {
+      "src": "/images/priestory/6.webp",
+      "alt": "Fresh Fit priestory",
+      "crop": "center"
+    },
+    {
+      "src": "/images/priestory/7.webp",
+      "alt": "Fresh Fit priestory",
+      "crop": "center"
+    },
+    {
+      "src": "/images/priestory/8.webp",
+      "alt": "Fresh Fit priestory",
+      "crop": "center"
+    },
+    {
+      "src": "/images/priestory/9.webp",
+      "alt": "Fresh Fit priestory",
+      "crop": "center"
+    },
+    {
+      "src": "/images/priestory/10.webp",
+      "alt": "Fresh Fit priestory",
+      "crop": "center"
+    }
+  ]
+}

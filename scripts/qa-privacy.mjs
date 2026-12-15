@@ -26,8 +26,8 @@ if (branch === 'staging') {
 }
 const tracking = /G-[0-9A-Z]{10}\b|googletagmanager|google-analytics|doubleclick|cloudflareinsights|cdn-cgi\/zaraz|analytics_storage|ad_user_data|cookieBanner|cookieModal/i;
 for (const name of await readdir(dist, { recursive: true })) {
-  // Vendored CMS code serves /admin; only the two first-party public scripts are relevant here.
-  if (/^(admin[\\/]|vendor[\\/](?!privacy-cleanup\.js|lenis\.min\.js))/.test(name)) continue;
+  // The vendored CMS serves only /admin.
+  if (/^(admin[\\/]|vendor[\\/]decap-cms-)/.test(name)) continue;
   if (!/\.(html|js|css|json|xml|txt|webmanifest)$/.test(name)) continue;
   assert.doesNotMatch(await readFile(path.join(dist, name), 'utf8'), tracking, name);
 }
@@ -119,9 +119,38 @@ try {
     assert.deepEqual(errors, [], 'Public JavaScript exceptions');
 
     await page.goto(site + '/admin/');
-    await page.getByRole('button', { name: /Login with GitHub/i }).waitFor();
+    await page.getByRole('button', { name: 'Prihlásiť sa cez GitHub' }).waitFor({ timeout: 10000 });
     await context.close();
     console.log(`${branch} ${width}px: 4 public pages, navigation, revisit, cookies/storage, zero external requests, CMS login screen`);
+  }
+  for (const width of [320, 390, 430, 768, 1024, 1366, 1920, 2560, 3840]) {
+    const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(site);
+    const hero = page.locator('.hero-bg');
+    const background = await hero.evaluate(element => getComputedStyle(element).backgroundImage);
+    const image = new URL(background.match(/url\("(.*)"\)/)[1]);
+    assert.equal(image.pathname, width <= 900 ? '/images/priestory/5-m.webp' : '/images/priestory/5.webp');
+    assert.ok((await context.request.get(image.href)).ok());
+    assert.equal(await page.locator('.hero-stat').count(), 4);
+    assert.ok(await page.locator('#nav a[href="/galeria"]').isVisible());
+    assert.ok(await page.locator('#cms-hero-subtitle').isVisible());
+    const plans = JSON.parse(await readFile(path.join(dist, 'data/pricing.json'), 'utf8')).plans;
+    assert.equal(await page.locator('[data-price-id]').count(), plans.filter(plan => plan.visible !== false).length);
+    await page.locator('#faq summary').first().click();
+    assert.ok(await page.locator('#faq details[open] .faq-answer').first().isVisible());
+    assert.ok(await page.locator('#contact a[href^="tel:"]').isVisible());
+    assert.ok(await page.locator('#contact a[href^="mailto:"]').isVisible());
+    assert.ok(await page.locator('#treneri .trener-card').first().isVisible());
+    assert.match(await page.locator('#equipment').innerText(), /Hip Thrust/);
+    assert.ok(await page.locator('html').evaluate(node => node.scrollWidth <= innerWidth + 2), `Home at ${width}px`);
+    await page.locator('#nav a[href="/galeria"]').click();
+    const album = page.locator('.album-details').first();
+    await album.locator('summary').click();
+    assert.ok(await album.locator('a').first().isVisible());
+    assert.ok(await page.locator('html').evaluate(node => node.scrollWidth <= innerWidth + 2), `Gallery at ${width}px`);
+    await context.close();
+    console.log(`${branch} ${width}px without JS: original hero photo, prices, contact, trainers, equipment, FAQ, navigation, album, no horizontal overflow`);
   }
 } finally {
   await browser?.close();
