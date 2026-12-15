@@ -16,7 +16,7 @@
     },
     {
       "name": "5-vstupová permanentka",
-      "price": 27,
+      "price": "27.50",
       "description": "platnosť 60 dní",
       "featured": false,
       "badge": ""
@@ -78,7 +78,7 @@
     },
     {
       "name": "Sebaobrana",
-      "price": 3,
+      "price": "3.50",
       "description": "jednorazový vstup",
       "featured": false,
       "badge": ""
