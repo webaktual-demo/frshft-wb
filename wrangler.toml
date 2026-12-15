@@ -1,3 +1,12 @@
 name = "freshfit-sk"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-12-01"
+
+[vars]
+OAUTH_ORIGIN = "https://freshfit.sk"
+
+[env.production.vars]
+OAUTH_ORIGIN = "https://freshfit.sk"
+
+[env.preview.vars]
+OAUTH_ORIGIN = "https://staging.freshfit-sk.pages.dev"
